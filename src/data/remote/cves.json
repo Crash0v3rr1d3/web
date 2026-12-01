@@ -1,108 +1,30 @@
 [
   {
-    "id": "CVE-2026-137186",
-    "description": "pluggedin-app is a self-hostable web interface for managing Model Context Protocol servers. Prior to 4.0.0, an authenticated user adding a STDIO MCP server can supply crafted args that PackageManager.transformCommand() extracts as a package name. validateCommandArgs does not reject shell metacharacters in those arguments, and PnpmHandler.install() and UvHandler.install() interpolate the resulting package name into shell-parsed installation commands. The installation runs before the bubblewrap or firejail sandbox is applied to the launched server, allowing arbitrary operating system commands to execute on the application host and potentially expose secrets or other tenants' data. The earlier path validation did not protect these install-time shell calls. This issue is fixed in version 4.0.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137186",
-    "publishedDate": "2026-11-30T19:17:55.957",
-    "lastModifiedDate": "2026-11-30T19:17:55.957",
+    "id": "CVE-2026-135111",
+    "description": "An **incorrect child count after a failed fork** issue has been found in the smbd_accept_connection() function in source3/smbd/server.c of the smbd listener in the **Samba** package. The parent stores each failed attempt to create a worker in its list of children. The handler that runs when a child exits removes a process the kernel reports. A failed creation has no process for that handler to remove. A network attacker or user can open connections to the file server while the host cannot create another process. Each failed creation stays in the parent's count of children. When an administrator has set a maximum number of smbd processes, and the count reaches that maximum, the listener closes later connections and leaves those clients without a worker. The count remains after the host can create processes again, so clients stay unable to connect until smbd is restarted.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-135111",
+    "publishedDate": "2026-12-01T13:17:11.620",
+    "lastModifiedDate": "2026-12-01T13:17:11.743",
     "vendors": [],
     "products": [],
     "cvssScores": [
       {
-        "score": 8.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137185",
-    "description": "Code Graph RAG is an AI-powered knowledge graph and retrieval system for querying, understanding, and editing multi-language codebases. In 0.0.844 and earlier, execute_shell_command in codebase_rag/tools/shell_command.py validates only the base command, not the program launched by allowlisted xargs. Its dangerous-pattern filter misses Python interpreter code using modules such as subprocess instead of importing os, allowing an unlisted interpreter to execute arbitrary code. An attacker influencing a model-issued command can execute code outside the project root as the process user after human approval in default mode, or without approval in --yolo mode. The noninteractive shell wrapper does not allow xargs. This issue is fixed in 0.0.845.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137185",
-    "publishedDate": "2026-11-30T19:17:55.780",
-    "lastModifiedDate": "2026-11-30T19:17:55.780",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 7.3,
+        "score": 5.9,
         "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 1.3,
-        "impactScore": 5.9,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2023-54425",
-    "description": "Kedacom Phoenix surveillance platform streaming media server through 1R2SP8Fix5L contains an unrestricted file upload vulnerability in the /pmc-bin/upload_fcgi endpoint that allows unauthenticated attackers to write arbitrary files outside the intended upload directory. Attackers can send a multipart POST request with path traversal sequences in the uploadDir parameter and an arbitrary uploadName, such as a .php file with an image Content-Type, to place a web shell in the web root and execute arbitrary code on the server. Exploitation evidence was first observed by the Shadowserver Foundation on 2025-01-20.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2023-54425",
-    "publishedDate": "2026-11-30T19:17:42.600",
-    "lastModifiedDate": "2026-11-30T19:17:42.600",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 9.8,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 5.9,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2023-54424",
-    "description": "JIESHUN JieLink+ Intelligent Terminal Operation Platform contains a SQL injection vulnerability that allows unauthenticated attackers to execute arbitrary SQL queries through the deviceId parameter of the /mobile/Remote/GetParkController endpoint. Attackers can send POST requests with crafted deviceId values using error-based techniques such as extractvalue() to extract database contents, including sensitive parking and user records. Exploitation evidence was first observed by the Shadowserver Foundation on 2024-12-05.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2023-54424",
-    "publishedDate": "2026-11-30T19:17:41.513",
-    "lastModifiedDate": "2026-11-30T19:17:41.513",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 7.5,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "exploitabilityScore": 3.9,
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "exploitabilityScore": 2.2,
         "impactScore": 3.6,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 8.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
+        "source": "secalert@redhat.com"
       }
     ]
   },
   {
-    "id": "CVE-2026-139817",
-    "description": "A security flaw has been discovered in DeepSeek-AI DeepGEMM 2.8.1/2.8.2. The affected element is the function fp8_fp4_mqa_logits of the file csrc/apis/attention.hpp. The manipulation of the argument max_seqlen_k results in out-of-bounds write. It is possible to launch the attack remotely. The project was informed of the problem early through an issue report but has not responded yet.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-139817",
-    "publishedDate": "2026-11-30T19:17:57.800",
-    "lastModifiedDate": "2026-11-30T19:17:57.943",
+    "id": "CVE-2026-140585",
+    "description": "A weakness has been identified in Anurag-cod4fun Voting-System up to 40d49f5728c5936dd5bef9c91ba76a0c67b395f6. Impacted is an unknown function of the file Dashboard/candidates.php of the component Dashboard. This manipulation of the argument img causes unrestricted upload. Remote exploitation of the attack is possible. The exploit has been made available to the public and could be used for attacks. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided. Patch name: 512281238ddbd93b72a8e6b8282ea50fb20123bc. It is recommended to apply a patch to fix this issue. The vendor was contacted early, responded in a very professional manner and quickly released a fixed version of the affected product.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-140585",
+    "publishedDate": "2026-12-01T13:17:15.203",
+    "lastModifiedDate": "2026-12-01T13:17:15.770",
     "vendors": [],
     "products": [],
     "cvssScores": [
@@ -116,10 +38,10 @@
         "source": "cna@vuldb.com"
       },
       {
-        "score": 6.9,
+        "score": 5.5,
         "version": "CVSS 4.0",
         "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
         "exploitabilityScore": null,
         "impactScore": null,
         "source": "cna@vuldb.com"
@@ -127,11 +49,41 @@
     ]
   },
   {
-    "id": "CVE-2026-137184",
-    "description": "PowerShell MCP is a Model Context Protocol server for headless Windows operations. Prior to 0.5.3, the winrm_exec tool places a script containing the caller-supplied WinRM username and plaintext password in the PowerShell child process's -Command argument when explicit credentials are used. Local users or monitoring systems with access to process command lines or retained telemetry can recover the credentials. ssh_exec is not affected because it uses SSH in process. This issue is fixed in 0.5.3.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137184",
-    "publishedDate": "2026-11-30T19:17:55.640",
-    "lastModifiedDate": "2026-11-30T19:17:55.640",
+    "id": "CVE-2026-65429",
+    "description": "User authentication could be bypassed on the JSON-RPC interface when SPIFFE-IDs are configured in an SR Linux system. An attacker could connect to the system via the JSON-RPC interface without authentication and assume the role of a valid user, including a high privilege admin user.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-65429",
+    "publishedDate": "2026-12-01T13:17:17.177",
+    "lastModifiedDate": "2026-12-01T13:17:17.177",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-65428",
+    "description": "A vulnerability was discovered in the support daemon service in SR Linux.  An authenticated user could modify system files which could potentially give elevated access to information, allow modification of configuration, or affect system stability and availability.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-65428",
+    "publishedDate": "2026-12-01T13:17:17.037",
+    "lastModifiedDate": "2026-12-01T13:17:17.037",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-65427",
+    "description": "Improper file permissions vulnerability was discovered in some system files and directories in SR Linux.  An authenticated user who can reach CLI or other management paths could potentially alter system files or invoke commands to gain elevated privileges.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-65427",
+    "publishedDate": "2026-12-01T13:17:16.503",
+    "lastModifiedDate": "2026-12-01T13:17:16.503",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-108045",
+    "description": "An authenticated local attacker with low privileges can use the routing service of the legacy VPN client, which runs with elevated privileges and performs no authorization or route validation, to modify the Windows routing table. This allows redirection of network traffic.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-108045",
+    "publishedDate": "2026-12-01T13:17:10.757",
+    "lastModifiedDate": "2026-12-01T13:17:10.757",
     "vendors": [],
     "products": [],
     "cvssScores": [
@@ -142,201 +94,25 @@
         "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
         "exploitabilityScore": 1.8,
         "impactScore": 5.9,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-68925",
-    "description": "Azuriom is a complete open-source web solution for game servers. Prior to version 1.2.12, Azuriom contained an improper authorization issue in the admin role creation flow. A user with access to the administrator area with permission to manage roles could create a new role with the full-administrator flag enabled, even though only existing super-administrators should be able to create or grant such roles. This issue has been patched in version 1.2.12.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-68925",
-    "publishedDate": "2026-11-30T19:17:59.637",
-    "lastModifiedDate": "2026-11-30T19:17:59.637",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 6.7,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:L",
-        "exploitabilityScore": 1.2,
-        "impactScore": 5.5,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-68926",
-    "description": "Azuriom is a complete open-source web solution for game servers. Prior to version 1.2.12, Azuriom contained an improper permission validation issue in the admin role management flow. When a role's permissions were saved, the application checked that submitted permissions existed, but did not verify that the acting administrator was allowed to grant those permissions. As a result, a non-full-admin role with admin area access and role-management permissions could assign permissions beyond its own delegation. This issue has been patched in version 1.2.12.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-68926",
-    "publishedDate": "2026-11-30T19:17:59.787",
-    "lastModifiedDate": "2026-11-30T19:17:59.787",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 6.7,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:L",
-        "exploitabilityScore": 1.2,
-        "impactScore": 5.5,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-139986",
-    "description": "freeDiameter through 1.6.0 contains a heap-based buffer overflow vulnerability in the app_diameap extension that allows accepted Diameter peers to write past a heap allocation in identity_process(). Attackers can send a Diameter-EAP-Request carrying an EAP-Response/Identity with trailing octets beyond its EAP Length field to corrupt heap memory and crash freeDiameterd.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-139986",
-    "publishedDate": "2026-11-30T19:17:58.483",
-    "lastModifiedDate": "2026-11-30T19:17:58.483",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 6.5,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
-        "exploitabilityScore": 2.8,
-        "impactScore": 3.6,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 7.1,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-139987",
-    "description": "Foliovision FV Player 8 through 8.2.1 contains a stored cross-site scripting vulnerability in get_ad_code() that allows Contributor-level users to inject scripts via the overlay shortcode attribute. Attackers can embed Base64 or HTML-entity encoded payloads in an fvplayer shortcode, bypassing kses filtering, to execute scripts in browsers of users viewing the post.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-139987",
-    "publishedDate": "2026-11-30T19:17:58.650",
-    "lastModifiedDate": "2026-11-30T19:17:58.650",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 5.4,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
-        "exploitabilityScore": 2.3,
-        "impactScore": 2.7,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 5.1,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-139988",
-    "description": "Foliovision FV Player 8 through 8.2.1 contains a stored cross-site scripting vulnerability in get_popup_code() that allows authenticated Contributor+ attackers to inject script via the popup and end_action_value shortcode attributes. Attackers can embed Base64 or HTML-entity encoded payloads in an fvplayer shortcode to bypass kses filtering, executing script in browsers of users who play the video to its end.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-139988",
-    "publishedDate": "2026-11-30T19:17:58.810",
-    "lastModifiedDate": "2026-11-30T19:17:58.810",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 5.4,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
-        "exploitabilityScore": 2.3,
-        "impactScore": 2.7,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 5.1,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-139989",
-    "description": "Languagemodels 1.0.0 contains a template injection vulnerability in Config.use_hf_model that allows remote attackers to execute code by supplying a malicious Hugging Face model chat_template. Attackers who control a model repository can craft a chat_template in tokenizer_config.json that reaches the os module through the unsandboxed jinja2 environment, running commands with the victim process privileges.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-139989",
-    "publishedDate": "2026-11-30T19:17:58.953",
-    "lastModifiedDate": "2026-11-30T19:17:58.953",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 7.8,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 1.8,
-        "impactScore": 5.9,
-        "source": "disclosure@vulncheck.com"
+        "source": "info@cert.vde.com"
       },
       {
         "score": 8.5,
         "version": "CVSS 4.0",
         "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
         "exploitabilityScore": null,
         "impactScore": null,
-        "source": "disclosure@vulncheck.com"
+        "source": "info@cert.vde.com"
       }
     ]
   },
   {
-    "id": "CVE-2026-139990",
-    "description": "GLPI 11.0.0 before 11.0.9 contains an unauthenticated sql injection vulnerability in the planning availability check via the begin and end parameters. Attackers can send genical and checkavailability parameters to front/planning.php, bypassing authentication, and inject time-based blind SQL to extract database contents.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-139990",
-    "publishedDate": "2026-11-30T19:17:59.113",
-    "lastModifiedDate": "2026-11-30T19:17:59.250",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 7.5,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 3.6,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 8.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-138670",
-    "description": "A weakness has been identified in TOTOLINK X6000R up to 9.4.0cu.1458_B20250708. The impacted element is the function setStaticDhcpRules/arp_bind of the file /usr/sbin/shttpd. Executing a manipulation of the argument ip can lead to authentication bypass using alternate channel. The attack can be launched remotely.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138670",
-    "publishedDate": "2026-11-30T18:18:56.440",
-    "lastModifiedDate": "2026-11-30T18:18:56.603",
+    "id": "CVE-2026-108044",
+    "description": "An unauthenticated remote attacker can use the routing service of the VPN client, which runs with elevated privileges, to modify the Windows routing table. The route validation is ineffective, which allows redirection of network traffic.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-108044",
+    "publishedDate": "2026-12-01T13:17:10.617",
+    "lastModifiedDate": "2026-12-01T13:17:10.617",
     "vendors": [],
     "products": [],
     "cvssScores": [
@@ -347,7 +123,7 @@
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "exploitabilityScore": 3.9,
         "impactScore": 5.9,
-        "source": "cna@vuldb.com"
+        "source": "info@cert.vde.com"
       },
       {
         "score": 9.3,
@@ -356,225 +132,105 @@
         "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
         "exploitabilityScore": null,
         "impactScore": null,
-        "source": "cna@vuldb.com"
+        "source": "info@cert.vde.com"
       }
     ]
   },
   {
-    "id": "CVE-2026-138669",
-    "description": "A vulnerability was found in SourceCodester CET-Tally System 1.0. This vulnerability affects the function export_leaderboard of the file index.php of the component Leaderboard CSV Export. The manipulation of the argument Category results in csv injection. The attack may be performed from remote. The exploit has been made public and could be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-138669",
-    "publishedDate": "2026-11-30T18:18:56.240",
-    "lastModifiedDate": "2026-11-30T18:18:56.393",
+    "id": "CVE-2026-108043",
+    "description": "An unauthenticated remote attacker who controls the server responses (e.g. through a man-in-the-middle position or a compromised server) can inject arbitrary OpenVPN options into the command line of openvpn.exe and write server-controlled files to arbitrary paths, which leads to code execution in the context of the logged-in user.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-108043",
+    "publishedDate": "2026-12-01T13:17:10.470",
+    "lastModifiedDate": "2026-12-01T13:17:10.470",
     "vendors": [],
     "products": [],
     "cvssScores": [
       {
-        "score": 4.3,
+        "score": 8.1,
         "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
-        "exploitabilityScore": 2.8,
-        "impactScore": 1.4,
-        "source": "cna@vuldb.com"
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "exploitabilityScore": 2.2,
+        "impactScore": 5.9,
+        "source": "info@cert.vde.com"
       },
       {
-        "score": 2.1,
+        "score": 9.2,
         "version": "CVSS 4.0",
-        "severity": "LOW",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
         "exploitabilityScore": null,
         "impactScore": null,
-        "source": "cna@vuldb.com"
+        "source": "info@cert.vde.com"
       }
     ]
   },
   {
-    "id": "CVE-2026-137182",
-    "description": "Tinyauth is an authentication and authorization server. From 5.0.5 until 5.2.0, the /api/auth/nginx endpoint trusts a client-supplied X-Original-URL header when selecting application access controls in Nginx or Nginx Proxy Manager configurations that do not overwrite or remove that header. An unauthenticated attacker can reference another application's public path to bypass authentication, and a restricted authenticated user can reference an authorized application to bypass application-specific restrictions. This issue is fixed in version 5.2.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137182",
-    "publishedDate": "2026-11-30T18:18:38.170",
-    "lastModifiedDate": "2026-11-30T18:18:38.303",
+    "id": "CVE-2026-90468",
+    "description": "The Quiz Cat – WordPress Quiz Plugin plugin for WordPress is vulnerable to generic SQL Injection via the 'meta_key' parameter in all versions up to, and including, 3.1.1 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with author-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The vulnerability requires planting a malicious meta_key value via the WordPress XML-RPC API (wp.editPost) on the attacker's own quiz before triggering the clone action, bypassing the plugin's custom-fields restriction.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-90468",
+    "publishedDate": "2026-12-01T12:17:35.717",
+    "lastModifiedDate": "2026-12-01T12:17:35.830",
     "vendors": [],
     "products": [],
     "cvssScores": [
       {
-        "score": 9.1,
+        "score": 6.5,
         "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 5.2,
-        "source": "security-advisories@github.com"
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "exploitabilityScore": 2.8,
+        "impactScore": 3.6,
+        "source": "security@wordfence.com"
       }
     ]
   },
   {
-    "id": "CVE-2026-137181",
-    "description": "OpenFGA is an authorization and permission engine built for developers. From 1.10.3 until 1.23.0, Check and BatchCheck requests, and ListObjects and StreamedListObjects requests when --listObjects-pipeline-enabled=false, can return incorrect authorization results when the model uses relations that directly or indirectly include and, or, or but not and a server-side deadline expires before evaluation finishes. When the authorization model contains such a relation and --check-query-cache-enabled is set, cancellation of an unfinished Check by the client, a deadline, or another settled branch can also cache an incorrect result that later requests reuse. This issue is fixed in version 1.23.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137181",
-    "publishedDate": "2026-11-30T18:18:37.987",
-    "lastModifiedDate": "2026-11-30T18:18:38.130",
+    "id": "CVE-2026-81079",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Request/Response Splitting') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81079",
+    "publishedDate": "2026-12-01T12:17:35.587",
+    "lastModifiedDate": "2026-12-01T12:17:35.587",
     "vendors": [],
     "products": [],
     "cvssScores": [
       {
-        "score": 7.1,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137180",
-    "description": "Breeze is an open source IT platform combining remote monitoring and management, professional services automation, and a governed AI operator. Prior to 0.115.0, the Breeze agent replaced {{param}} placeholders with raw parameter strings before executing saved scripts through bash, pwsh -File, python3, or cmd /C. A principal with scripts:execute but without scripts:write could provide a value interpreted as code, bypassing the agent denylist through POST /scripts/:id/execute, the AI run_script tool, or the automation run_script action. This issue is fixed in version 0.115.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137180",
-    "publishedDate": "2026-11-30T18:18:37.827",
-    "lastModifiedDate": "2026-11-30T18:18:37.827",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 9.9,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.1,
-        "impactScore": 6,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137179",
-    "description": "arduino-esp32 is an Arduino core for the ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6 and ESP32-H2 microcontrollers. Prior to 3.3.12 and in 4.0.0-alpha1, WebServer::authenticate(const char *username, const char *password) parses an arbitrary non-empty Authorization value matching the configured username as OTHER_AUTH, and the built-in plaintext authenticator returns the configured password instead of rejecting the unsupported scheme. A remote unauthenticated attacker can therefore access HTTP endpoints protected by WebServer::authenticate(username, password) or AuthenticationMiddleware with a plaintext password, potentially exposing or modifying configuration, credentials, administrative functions, or device controls. Custom authentication callbacks and authenticateBasicSHA1() are not affected. This issue is fixed in versions 3.3.12 and 4.0.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137179",
-    "publishedDate": "2026-11-30T18:18:37.680",
-    "lastModifiedDate": "2026-11-30T18:18:37.680",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 9.1,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 5.2,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137031",
-    "description": "arduino-esp32 is an Arduino core for the ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6 and ESP32-H2 microcontrollers. Prior to 3.3.12 and in 4.0.0-alpha1, the WebServer library's serveStatic() implementation does not reject literal or percent-encoded . and .. path segments. An unauthenticated network attacker can submit a crafted HTTP request that resolves outside the configured static document root and reads files elsewhere on the LittleFS or SPIFFS filesystem. Applications that do not call serveStatic(), or that mount only a dedicated public filesystem without sensitive files, are not materially affected. This issue is fixed in versions 3.3.12 and 4.0.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137031",
-    "publishedDate": "2026-11-30T18:18:37.380",
-    "lastModifiedDate": "2026-11-30T18:18:37.380",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 7.5,
+        "score": 8.4,
         "version": "CVSS 3.1",
         "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "exploitabilityScore": 3.9,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+        "exploitabilityScore": 2,
+        "impactScore": 5.8,
+        "source": "security_alert@emc.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-81078",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Missing Authentication for Critical Function vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Remote execution.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81078",
+    "publishedDate": "2026-12-01T12:17:35.460",
+    "lastModifiedDate": "2026-12-01T12:17:35.460",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 6.2,
+        "version": "CVSS 3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "exploitabilityScore": 2.5,
         "impactScore": 3.6,
-        "source": "security-advisories@github.com"
+        "source": "security_alert@emc.com"
       }
     ]
   },
   {
-    "id": "CVE-2026-137030",
-    "description": "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini version 0.25.0, enclave-os-mini-wasm version 0.53.0, enclave-vaults version 0.33.0, and enclave-cluster version 0.8.0, Enclave OS Mini treated the JWT exp claim as optional in both the JWKS verification path and verify_oidc_token. A genuinely signed token without exp therefore had no upper lifetime bound, and a failed get_current_time operation produced zero so every token appeared unexpired; nbf was also not enforced. The first path depends on an identity provider issuing tokens without exp, while the clock-error path affected any signed token. This issue is fixed in enclave-os-mini version 0.25.0, enclave-os-mini-wasm version 0.53.0, enclave-vaults version 0.33.0, and enclave-cluster version 0.8.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137030",
-    "publishedDate": "2026-11-30T18:18:37.213",
-    "lastModifiedDate": "2026-11-30T18:18:37.213",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 4.2,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
-        "exploitabilityScore": 1.6,
-        "impactScore": 2.5,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137029",
-    "description": "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini-wasm version 0.53.0 and enclave-cluster version 0.8.0, Enclave OS Mini's FIDO2 clone-detection guard skipped comparison whenever auth_data.sign_count was zero, even if record.sign_count already held a nonzero value. A cloned authenticator with copied credential private-key material could continually report zero and authenticate without triggering the non-increasing-counter signal. Authenticators whose counters have always remained zero are still accepted because WebAuthn treats that state as an unsupported counter; the flaw is the counted-to-zero transition. This issue is fixed in enclave-os-mini-wasm version 0.53.0 and enclave-cluster version 0.8.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137029",
-    "publishedDate": "2026-11-30T18:18:37.047",
-    "lastModifiedDate": "2026-11-30T18:18:37.047",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 3.7,
-        "version": "CVSS 3.1",
-        "severity": "LOW",
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "exploitabilityScore": 2.2,
-        "impactScore": 1.4,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137028",
-    "description": "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini-wasm version 0.57.2, enclave-vaults version 0.33.0, and enclave-cluster version 0.8.0, the sealed key-value store authenticated every value with the same constant AAD_VALUE, which bound neither the table name nor the encrypted key. A malicious host that controls the stored sealed blobs could move an existing value ciphertext into another key's slot, and the enclave would decrypt and accept it as that key's value, allowing substitution of data such as KeyRecord.material or the vault's signing key. The host cannot read plaintext or forge new values. In the wasm flavour, version 0.53.0 bound new writes to their slots but kept a legacy read path for old-format values, so through 0.57.1 a host holding a ciphertext written before 0.53.0 could still place it in any slot of the same app's store. This issue is fixed in enclave-os-mini-wasm version 0.57.2, enclave-vaults version 0.33.0, and enclave-cluster version 0.8.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137028",
-    "publishedDate": "2026-11-30T18:18:36.897",
-    "lastModifiedDate": "2026-11-30T18:18:36.897",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 4.4,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N",
-        "exploitabilityScore": 0.8,
-        "impactScore": 3.6,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137027",
-    "description": "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini-wasm version 0.53.0 and enclave-cluster version 0.8.0, Enclave OS Mini's wasmtime_mmap_remap implementation ignored old_size, returned success without reallocating, and zeroed the page-aligned new_size at the original address. When wasmtime requested growth beyond the allocation created by wasmtime_mmap_new, the zero-fill wrote out of bounds into adjacent enclave memory while the runtime believed the larger region existed. The affected code is limited to the WASM flavor, and deterministic guest reachability and the adjacent target were not established. This issue is fixed in enclave-os-mini-wasm version 0.53.0 and enclave-cluster version 0.8.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137027",
-    "publishedDate": "2026-11-30T18:18:36.737",
-    "lastModifiedDate": "2026-11-30T18:18:36.737",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 5.3,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:H",
-        "exploitabilityScore": 1,
-        "impactScore": 4.2,
-        "source": "security-advisories@github.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-137026",
-    "description": "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini-wasm version 0.57.0 and enclave-cluster version 0.8.0, Enclave OS Mini executed a WASM application's synchronous https.fetch call to completion on the enclave's single event loop while the host serviced enclave RPC on one thread. A malicious co-tenant application, or an application fetching an attacker-selected URL, could connect to a server that returned data slowly enough to keep the fetch active and block every other application on the enclave. This issue is fixed in enclave-os-mini-wasm version 0.57.0 and enclave-cluster version 0.8.0.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137026",
-    "publishedDate": "2026-11-30T18:18:36.577",
-    "lastModifiedDate": "2026-11-30T18:18:36.577",
+    "id": "CVE-2026-81077",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incorrect Authorization vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81077",
+    "publishedDate": "2026-12-01T12:17:35.340",
+    "lastModifiedDate": "2026-12-01T12:17:35.340",
     "vendors": [],
     "products": [],
     "cvssScores": [
@@ -582,10 +238,287 @@
         "score": 7.7,
         "version": "CVSS 3.1",
         "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:H",
-        "exploitabilityScore": 3.1,
-        "impactScore": 4,
-        "source": "security-advisories@github.com"
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "exploitabilityScore": 2.5,
+        "impactScore": 5.2,
+        "source": "security_alert@emc.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-81076",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Missing Authentication for Critical Function vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Remote execution.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81076",
+    "publishedDate": "2026-12-01T12:17:35.217",
+    "lastModifiedDate": "2026-12-01T12:17:35.217",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 6.8,
+        "version": "CVSS 3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+        "exploitabilityScore": 2.5,
+        "impactScore": 4.2,
+        "source": "security_alert@emc.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-81075",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Server-Side Request Forgery (SSRF) vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Server-side request forgery.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81075",
+    "publishedDate": "2026-12-01T12:17:35.090",
+    "lastModifiedDate": "2026-12-01T12:17:35.090",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 7.1,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "exploitabilityScore": 1.8,
+        "impactScore": 5.2,
+        "source": "security_alert@emc.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-81074",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use After Free vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81074",
+    "publishedDate": "2026-12-01T12:17:34.970",
+    "lastModifiedDate": "2026-12-01T12:17:34.970",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 2.5,
+        "version": "CVSS 3.1",
+        "severity": "LOW",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
+        "exploitabilityScore": 1,
+        "impactScore": 1.4,
+        "source": "security_alert@emc.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-81073",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Formula Elements in a CSV File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Command execution.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81073",
+    "publishedDate": "2026-12-01T12:17:34.847",
+    "lastModifiedDate": "2026-12-01T12:17:34.847",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 3.3,
+        "version": "CVSS 3.1",
+        "severity": "LOW",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N",
+        "exploitabilityScore": 0.8,
+        "impactScore": 2.5,
+        "source": "security_alert@emc.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-81072",
+    "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-81072",
+    "publishedDate": "2026-12-01T12:17:34.727",
+    "lastModifiedDate": "2026-12-01T12:17:34.727",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 3.3,
+        "version": "CVSS 3.1",
+        "severity": "LOW",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+        "exploitabilityScore": 1.8,
+        "impactScore": 1.4,
+        "source": "security_alert@emc.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-59110",
+    "description": "The built-in FTP auto-update feature in WinLats 3.04 (winlats.exe) by SIA Assako Smart retrieves a replacement archive (WINLATS.ARJ) over cleartext, unauthenticated FTP from a hardcoded host (www.assako.lv) using hardcoded credentials, extracts it with ARJ E -y, and installs the contained winlats.exe with no code-signing, hash, or integrity verification. Because the update domain assako.lv was unregistered at disclosure, a remote unauthenticated attacker who registers it (or performs MITM on the cleartext channel) can serve an attacker-controlled executable, yielding arbitrary code execution as the local user when a user initiates the in-app update.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-59110",
+    "publishedDate": "2026-12-01T12:17:34.327",
+    "lastModifiedDate": "2026-12-01T12:17:34.327",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 8.8,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "exploitabilityScore": 2.8,
+        "impactScore": 5.9,
+        "source": "a6d3dc9e-0591-4a13-bce7-0f5b31ff6158"
+      },
+      {
+        "score": 8.6,
+        "version": "CVSS 4.0",
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "a6d3dc9e-0591-4a13-bce7-0f5b31ff6158"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-141180",
+    "description": "A flaw was found in libmodulemd. When parsing a module metadata document containing a malformed build options entry, an error object is freed twice, causing the application parsing the document to crash. An attacker able to control repository metadata consumed by a system using dnf can use this flaw to cause a denial of service of the package management tooling.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-141180",
+    "publishedDate": "2026-12-01T12:17:33.483",
+    "lastModifiedDate": "2026-12-01T12:17:33.600",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 5.9,
+        "version": "CVSS 3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "exploitabilityScore": 2.2,
+        "impactScore": 3.6,
+        "source": "secalert@redhat.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-141173",
+    "description": "A command injection vulnerability exists in the device's snapshot processing mechanism. Under specific runtime conditions and feature configurations, an attacker may be able to execute unintended commands. Successful exploitation requires either privileged access to modify the device configuration or a pre-existing vulnerable configuration.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-141173",
+    "publishedDate": "2026-12-01T12:17:33.360",
+    "lastModifiedDate": "2026-12-01T12:17:33.360",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 8.1,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "exploitabilityScore": 2.2,
+        "impactScore": 5.9,
+        "source": "psirt@sick.de"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-140880",
+    "description": "The fix for CVE-2026-91012, released in Apache Karaf 4.4.12, restricts the file a new configuration is written to so that it stays inside ${karaf.etc}. This is not sufficient, because files reserved to the admin role, such as etc/users.properties and the JMX and command ACL files, are also located in ${karaf.etc}.\n\n\nConfigRepositoryImpl, which backs the config MBean and the config:* shell commands, still derives the target file from caller-supplied input such as the felix.fileinstall.filename property. The shipped ACLs select the required role from the configuration PID, not from the file that is written. An authenticated user with the manager role can therefore use a PID they are allowed to edit to overwrite a reserved file, and gain the admin role.\n\n\n\n\nUsers are recommended to upgrade to version 4.4.13 or 4.5.0, which fix the issue. A new configuration can now only be written to a file named after its own PID or factory PID, with a configuration file extension.\n\nMitigationUsers who cannot upgrade should grant the manager role only to users trusted as much as admins. They can also require the admin role for edit, update and property-* in etc/org.apache.karaf.command.acl.config.cfg, and for create, update, setProperty, appendProperty and deleteProperty in etc/jmx.acl.org.apache.karaf.config.cfg.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-140880",
+    "publishedDate": "2026-12-01T12:17:33.087",
+    "lastModifiedDate": "2026-12-01T12:17:33.087",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-140578",
+    "description": "A security flaw has been discovered in Anurag-cod4fun Voting-System up to 40d49f5728c5936dd5bef9c91ba76a0c67b395f6. This issue affects some unknown processing of the file login/adminlogin.php. The manipulation of the argument Password results in sql injection. The attack may be launched remotely. The exploit has been released to the public and may be used for attacks. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. The patch is identified as 512281238ddbd93b72a8e6b8282ea50fb20123bc. It is best practice to apply a patch to resolve this issue. The vendor was contacted early, responded in a very professional manner and quickly released a fixed version of the affected product.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-140578",
+    "publishedDate": "2026-12-01T12:17:32.883",
+    "lastModifiedDate": "2026-12-01T12:17:33.037",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 7.3,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+        "exploitabilityScore": 3.9,
+        "impactScore": 3.4,
+        "source": "cna@vuldb.com"
+      },
+      {
+        "score": 5.5,
+        "version": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "cna@vuldb.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-140577",
+    "description": "A vulnerability was identified in Anurag-cod4fun Voting-System up to 40d49f5728c5936dd5bef9c91ba76a0c67b395f6. This vulnerability affects the function Login of the file login/login.php. The manipulation of the argument email leads to sql injection. The attack may be initiated remotely. The exploit is publicly available and might be used. This product uses a rolling release model to deliver continuous updates. As a result, specific version information for affected or updated releases is not available. The identifier of the patch is 512281238ddbd93b72a8e6b8282ea50fb20123bc. Applying a patch is the recommended action to fix this issue. The vendor was contacted early, responded in a very professional manner and quickly released a fixed version of the affected product.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-140577",
+    "publishedDate": "2026-12-01T12:17:32.673",
+    "lastModifiedDate": "2026-12-01T13:17:14.840",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 7.3,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+        "exploitabilityScore": 3.9,
+        "impactScore": 3.4,
+        "source": "cna@vuldb.com"
+      },
+      {
+        "score": 5.5,
+        "version": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "cna@vuldb.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-136346",
+    "description": "Joomla Extension - joomdonation.com - Exposure of AI service API key in public log file in EDocman < 4.3 - The AI summarizer sent the API key in the request URL and logged the full URL to a log file inside the web root, exposing the API key to unauthenticated users.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-136346",
+    "publishedDate": "2026-12-01T12:17:32.340",
+    "lastModifiedDate": "2026-12-01T12:17:32.340",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 6.9,
+        "version": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:H/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "security@joomla.org"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-136342",
+    "description": "Joomla Extension - joomdonation.com - Privilege escalation through database import in EDocman < 4.3 - The backend database import task executed uploaded SQL files without checking for administrative permissions, allowing backend users below Super User to escalate their privileges.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-136342",
+    "publishedDate": "2026-12-01T12:17:32.210",
+    "lastModifiedDate": "2026-12-01T12:17:32.210",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 8.6,
+        "version": "CVSS 4.0",
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "security@joomla.org"
       }
     ]
   }
