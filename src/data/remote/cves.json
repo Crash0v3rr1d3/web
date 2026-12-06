@@ -1,283 +1,50 @@
 [
   {
-    "id": "CVE-2026-134725",
-    "description": "Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error.\n\nverify and decrypt, and handle which calls them, use packets from the message and from the decrypted content as the expected kind without checking what they are. A signature with no issuer subpacket, a one-pass signature packet with no signature after it, a message or decrypted content with no data packet where one is expected, a session key packet with an unsupported or mismatched algorithm, and a signature that names a key that cannot sign each make Perl die rather than return an error. These are reached before any cryptographic check, or with no more than the recipient's public key.\n\nThe documented contract is to return undef and set errstr, so a remote attacker who supplies such a message ends a process that calls verify, decrypt or handle without eval.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-134725",
-    "publishedDate": "2026-12-06T00:17:23.643",
-    "lastModifiedDate": "2026-12-06T00:17:23.643",
+    "id": "CVE-2026-145760",
+    "description": "Text::Minify::XS versions before 0.7.10 for Perl terminate the process when minify is called with a number or a reference.\n\nText::Minify::XS removes indentation and trailing whitespace from multi-line text.\n\nminify and minify_ascii read the argument's string buffer directly, without converting a number or reference first. For such an argument the pointer and length are meaningless, and the call exits with an \"Out of memory\" error, or crashes, which eval cannot catch. minify_utf8 is an alias for minify.\n\nAn attacker who can send a number or a JSON boolean where an application expects a string, for example in a JSON request body passed to minify, can terminate the process.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145760",
+    "publishedDate": "2026-12-06T12:18:02.540",
+    "lastModifiedDate": "2026-12-06T12:18:02.540",
     "vendors": [],
     "products": [],
     "cvssScores": []
   },
   {
-    "id": "CVE-2026-134728",
-    "description": "Crypt::OpenPGP versions before 1.22 for Perl use a subkey without checking its binding signature, so a signature by a subkey added to a key block verifies as the key's owner.\n\nA key block takes every subkey packet that follows its primary key as one of its keys. A subkey is tied to the primary key by a binding signature the primary key makes over both, and nothing checks for one. key_by_id, signing_key and encrypting_key return such a subkey, and find_keyblock_by_keyid matches a key block through it.\n\nAn attacker who can change a keyring file or a key server's response can add a subkey of their own to another key block. A message signed with it then verifies as signed by that key's owner, and a message encrypted to the owner can go to the attacker's subkey when the primary key cannot encrypt.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-134728",
-    "publishedDate": "2026-12-05T23:18:32.333",
-    "lastModifiedDate": "2026-12-05T23:18:32.333",
+    "id": "CVE-2026-136756",
+    "description": "Text::Minify::XS versions from 0.3.0 before 0.7.10 for Perl have a heap buffer overflow in minify on malformed UTF-8 when utf8 warnings are disabled.\n\nText::Minify::XS removes indentation and trailing whitespace from multi-line text.\n\nWith utf8 warnings disabled in the calling scope, a malformed byte decodes to a replacement character that takes more bytes to encode than were read, overflowing the output buffer, which is sized to the input. minify_utf8 is an alias for minify.\n\nThe fix for CVE-2026-7040 in version 0.7.8 rejects malformed UTF-8 only when perl reports a decoding error, which it does only when utf8 warnings are enabled.\n\nAn application that minifies untrusted text with utf8 warnings disabled, for example under \"no warnings\", allows heap corruption and a crash.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-136756",
+    "publishedDate": "2026-12-06T12:18:01.053",
+    "lastModifiedDate": "2026-12-06T12:18:01.053",
     "vendors": [],
     "products": [],
     "cvssScores": []
   },
   {
-    "id": "CVE-2026-134727",
-    "description": "Crypt::OpenPGP versions before 1.22 for Perl decrypt messages that carry no modification detection code, so changes an attacker makes to the ciphertext alter the plaintext undetected.\n\nWhether the plaintext is checked against a modification detection code is decided by the type of the encrypted data packet in the message. A Symmetrically Encrypted Data packet carries none, and decrypt, and handle which calls it, accept one with no option to require the code. encrypt produces this packet type unless MDC is set.\n\nAn attacker who can alter a message before it is decrypted can flip chosen bits of the plaintext, as the data is encrypted in CFB mode, and the caller gets the changed plaintext with no error.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-134727",
-    "publishedDate": "2026-12-05T23:18:32.223",
-    "lastModifiedDate": "2026-12-05T23:18:32.223",
-    "vendors": [],
-    "products": [],
-    "cvssScores": []
-  },
-  {
-    "id": "CVE-2026-134622",
-    "description": "Crypt::OpenPGP versions before 1.22 for Perl let a key with a colliding short key ID stand in for the intended key in encrypt and verify.\n\nfind_keyblock_by_keyid matches a key when the trailing bytes of its key ID equal the ID given, however short. key_by_id falls back to the last 4 bytes when the full 8-byte key ID has no match. The key server lookup cuts the key ID to its last 4 bytes before querying and takes the first key returned. No lookup compares a fingerprint.\n\nencrypt treats a Recipients entry of 8 hex digits as a 4-byte key ID and encrypts to every key in the keyring whose ID ends in those bytes. verify fetches the signer's key from the key server by its last 4 bytes when AutoKeyRetrieve is set and the keyring has no match.\n\nAn attacker who places a key with a colliding 32-bit key ID in the keyring or on the key server in use gets a copy of each message encrypted to the short ID, and has signatures made with that key reported valid under a user ID of their choosing.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-134622",
-    "publishedDate": "2026-12-05T23:18:32.120",
-    "lastModifiedDate": "2026-12-05T23:18:32.120",
-    "vendors": [],
-    "products": [],
-    "cvssScores": []
-  },
-  {
-    "id": "CVE-2026-125429",
-    "description": "Crypt::OpenPGP versions before 1.22 for Perl accept any signature type as a document signature in verify.\n\nThe signature packet's type is read only to decide whether the data is canonicalised as text and is never checked against the document signature types. The digest covers the supplied data followed by the signature's own trailer, so a user ID certification, subkey binding, direct key or revocation signature verifies over a document consisting of the key and user ID material it covers.\n\nAn attacker holding any signature a key has issued, such as the self-certification on a published key, can pair it with that document, and verify reports a valid signature by the key.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-125429",
-    "publishedDate": "2026-12-05T23:18:30.630",
-    "lastModifiedDate": "2026-12-05T23:18:30.630",
-    "vendors": [],
-    "products": [],
-    "cvssScores": []
-  },
-  {
-    "id": "CVE-2026-107442",
-    "description": "Crypt::OpenPGP versions before 1.22 for Perl allow memory exhaustion via unbounded inflation of compressed data packets in decompress.\n\nA compressed data packet is inflated in a single Compress::Zlib call with no limit on the output size, and the whole output is held in memory before any packet in it is parsed. Both handle and verify inflate a leading compressed packet before any signature is checked. After decryption, decrypt inflates one too, and with public-key encryption anyone holding the recipient's public key can produce a message that decrypts.\n\nA remote attacker who supplies a message to handle, verify or decrypt can exhaust the process's memory with a small packet.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-107442",
-    "publishedDate": "2026-12-05T23:18:27.367",
-    "lastModifiedDate": "2026-12-05T23:18:27.367",
-    "vendors": [],
-    "products": [],
-    "cvssScores": []
-  },
-  {
-    "id": "CVE-2026-134729",
-    "description": "Crypt::OpenPGP versions before 1.22 for Perl accept a signature over text to which trailing whitespace has been added, as verify tries the hash with and without it.\n\nFor a text signature, verify hashes the data twice, with and without whitespace at the end of each line removed, and accepts the signature if either hash matches. Whether the data is hashed as text follows the mode of the literal data packet, which the signature does not cover, rather than the signature type. A binary signature over data that text canonicalisation leaves unchanged therefore accepts the same addition once the packet is marked as text.\n\nAn attacker who can alter a signed message can add whitespace at the end of any line, and verify still reports the signature valid.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-134729",
-    "publishedDate": "2026-12-06T00:17:24.633",
-    "lastModifiedDate": "2026-12-06T00:17:24.633",
-    "vendors": [],
-    "products": [],
-    "cvssScores": []
-  },
-  {
-    "id": "CVE-2026-145098",
-    "description": "A vulnerability was detected in itsourcecode Restaurant Management System 1.0. This issue affects some unknown processing of the file /admin/combo_save.php. The manipulation of the argument Name results in sql injection. The attack can be launched remotely. The exploit is now public and may be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145098",
-    "publishedDate": "2026-12-05T18:17:14.080",
-    "lastModifiedDate": "2026-12-05T18:17:14.353",
+    "id": "CVE-2026-145755",
+    "description": "The OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (e.g., before 3.6.1 on Windows), combines message processing and security features in a way that lets an unauthenticated remote attacker submit forged SAML assertions to the SAML 2 Enhanced Client/Proxy (ECP) endpoint, which is enabled by default. The forged messages can appear to come from any trusted Identity Provider and contain any attacker-chosen data, letting the attacker create a session and bypass access controls on protected resources. A similar flaw in the SOAP endpoint(s) allows forged messages such as logout requests.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145755",
+    "publishedDate": "2026-12-06T09:18:37.660",
+    "lastModifiedDate": "2026-12-06T09:18:37.660",
     "vendors": [],
     "products": [],
     "cvssScores": [
       {
-        "score": 6.3,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
-        "exploitabilityScore": 2.8,
-        "impactScore": 3.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 2.1,
+        "score": 9.1,
         "version": "CVSS 4.0",
-        "severity": "LOW",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:Red",
         "exploitabilityScore": null,
         "impactScore": null,
-        "source": "cna@vuldb.com"
+        "source": "cve@mitre.org"
       }
     ]
   },
   {
-    "id": "CVE-2026-144994",
-    "description": "A security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-144994",
-    "publishedDate": "2026-12-05T18:17:13.453",
-    "lastModifiedDate": "2026-12-05T18:17:13.840",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 10,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-144993",
-    "description": "A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-144993",
-    "publishedDate": "2026-12-05T17:17:25.827",
-    "lastModifiedDate": "2026-12-05T17:17:26.043",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 9.9,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.1,
-        "impactScore": 6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 8.6,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-144991",
-    "description": "A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-144991",
-    "publishedDate": "2026-12-05T17:17:25.487",
-    "lastModifiedDate": "2026-12-05T17:17:25.777",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 9.9,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.1,
-        "impactScore": 6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 8.6,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-144990",
-    "description": "A vulnerability was found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This impacts the function NTPSyncWithHost in the library lib/cste_modules/system.so. The manipulation of the argument hostTime results in os command injection. The attack can be executed remotely. The exploit has been made public and could be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-144990",
-    "publishedDate": "2026-12-05T16:18:28.053",
-    "lastModifiedDate": "2026-12-05T16:18:28.267",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 10,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-144988",
-    "description": "A vulnerability has been found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This affects the function Form_Login of the file /bin/lighttpd. The manipulation of the argument authCode leads to improper authentication. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-144988",
-    "publishedDate": "2026-12-05T16:18:27.787",
-    "lastModifiedDate": "2026-12-05T16:18:28.003",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 10,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-144941",
-    "description": "A vulnerability was identified in Tenda AC5 03.03.14.11. This affects an unknown part of the component Web Management Interface. The manipulation of the argument http_passwd leads to cleartext storage of sensitive information. It is possible to initiate the attack remotely.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-144941",
-    "publishedDate": "2026-12-05T16:18:27.517",
-    "lastModifiedDate": "2026-12-05T16:18:27.740",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 2.7,
-        "version": "CVSS 3.1",
-        "severity": "LOW",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N",
-        "exploitabilityScore": 1.2,
-        "impactScore": 1.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 5.1,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-143982",
-    "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WP SYNTEX Polylang polylang allows Code Injection.This issue affects Polylang: from n/a before 3.9.2.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-143982",
-    "publishedDate": "2026-12-05T16:18:26.460",
-    "lastModifiedDate": "2026-12-05T23:18:35.747",
+    "id": "CVE-2026-145754",
+    "description": "less before 713 mishandles escape sequences. less -R is intended to filter escape sequences so that only safe or allow-listed ones reach the terminal. However, nesting an unsafe sequence inside an allowed one allows bypassing the filter, causing the unsafe sequence to reach the terminal and take effect. Whether the escape sequence is then honored depends on the terminal used. NOTE: this issue exists because of a CVE-2022-46663 regression.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145754",
+    "publishedDate": "2026-12-06T09:18:37.403",
+    "lastModifiedDate": "2026-12-06T09:18:37.403",
     "vendors": [],
     "products": [],
     "cvssScores": [
@@ -285,19 +52,39 @@
         "score": 5.3,
         "version": "CVSS 3.1",
         "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 1.4,
-        "source": "audit@patchstack.com"
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "exploitabilityScore": 1.8,
+        "impactScore": 3.4,
+        "source": "cve@mitre.org"
       }
     ]
   },
   {
-    "id": "CVE-2026-141087",
-    "description": "Cross-Site Request Forgery (CSRF) vulnerability in WPFunnels Team Mail Mint mail-mint allows Cross Site Request Forgery.This issue affects Mail Mint: from n/a before 1.32.2.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-141087",
-    "publishedDate": "2026-12-05T16:18:25.760",
-    "lastModifiedDate": "2026-12-05T23:18:33.720",
+    "id": "CVE-2026-145738",
+    "description": "The cweagans composer-patches (aka Composer Patches) plugin 2.0.0 for Composer allows local users to gain privileges by modifying patches stored in the /tmp/composer-patches or /tmp/patches directory.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145738",
+    "publishedDate": "2026-12-06T09:18:37.120",
+    "lastModifiedDate": "2026-12-06T09:18:37.120",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 5.2,
+        "version": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:P/VC:L/VI:H/VA:L/SC:L/SI:L/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "cve@mitre.org"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-136104",
+    "description": "Deserialization of Untrusted Data vulnerability in ServMask, Inc All-in-One WP Migration all-in-one-wp-migration allows Object Injection.This issue affects All-in-One WP Migration: from n/a before 7.114.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-136104",
+    "publishedDate": "2026-12-06T09:18:36.727",
+    "lastModifiedDate": "2026-12-06T09:18:37.067",
     "vendors": [],
     "products": [],
     "cvssScores": [
@@ -313,11 +100,294 @@
     ]
   },
   {
-    "id": "CVE-2026-141061",
-    "description": "Missing Authorization vulnerability in WPFunnels Team WPFunnels wpfunnels allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WPFunnels: from n/a before 3.13.10.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-141061",
-    "publishedDate": "2026-12-05T16:18:25.003",
-    "lastModifiedDate": "2026-12-05T23:18:33.580",
+    "id": "CVE-2026-13141",
+    "description": "The Hostinger Tools WordPress plugin before 3.0.70 does not exclude a cloud authentication configuration file from its packaged release, leaving it in a publicly accessible directory and allowing unauthenticated users to disclose internal cloud infrastructure identifiers.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-13141",
+    "publishedDate": "2026-12-06T06:17:15.460",
+    "lastModifiedDate": "2026-12-06T06:17:15.460",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-132067",
+    "description": "The Amazon Product in a Post Plugin WordPress plugin through 5.2.2 does not check authorisation or a nonce before deleting a custom button configuration, allowing unauthenticated attackers who know a button's name to delete it.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-132067",
+    "publishedDate": "2026-12-06T06:17:15.370",
+    "lastModifiedDate": "2026-12-06T06:17:15.370",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-132060",
+    "description": "The Webcomic WordPress plugin through 5.0.8 does not restrict the post statuses that can be requested through one of its AJAX actions available to unauthenticated users, allowing them to retrieve the artwork of draft, pending, scheduled and private comics.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-132060",
+    "publishedDate": "2026-12-06T06:17:15.270",
+    "lastModifiedDate": "2026-12-06T06:17:15.270",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-128903",
+    "description": "The Social News Center WordPress plugin through 0.0.8 does not have authorisation and CSRF checks when saving its Instagram application credentials, allowing unauthenticated users to overwrite them.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-128903",
+    "publishedDate": "2026-12-06T06:17:15.170",
+    "lastModifiedDate": "2026-12-06T06:17:15.170",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-119041",
+    "description": "The WP Crowdfunding WordPress plugin through 2.2.2 does not verify that a requested user profile is intended to be public before returning it, allowing unauthenticated attackers to disclose registered users' names and contact details, including email address, phone number, fax, website and biography, by supplying an arbitrary user ID.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-119041",
+    "publishedDate": "2026-12-06T06:17:15.070",
+    "lastModifiedDate": "2026-12-06T06:17:15.070",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-118419",
+    "description": "The WP Directory Kit WordPress plugin before 1.6.5 does not restrict the URL scheme of its Elementor button widgets' links and gives request data precedence over the stored widget configuration, allowing unauthenticated attackers to replace a button's link with a javascript: URI through a cross-site request, leading to Reflected Cross-Site Scripting against any visitor, including an administrator, who then clicks the button.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-118419",
+    "publishedDate": "2026-12-06T06:17:14.910",
+    "lastModifiedDate": "2026-12-06T06:17:14.990",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-111968",
+    "description": "The Mail Subscribe List WordPress plugin through 2.1.10 does not perform CSRF checks when updating its widget configuration or when importing subscribers, allowing attackers to make a logged-in administrator carry out those actions through a crafted request.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-111968",
+    "publishedDate": "2026-12-06T06:17:14.807",
+    "lastModifiedDate": "2026-12-06T06:17:14.807",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-104640",
+    "description": "The Gutenberg Block Editor Toolkit  WordPress plugin through 1.40.6 does not validate a user-supplied URL before using it in a server-side HTTP request and returns the response to the caller, allowing users with the Contributor role and above to perform SSRF attacks against internal services.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-104640",
+    "publishedDate": "2026-12-06T06:17:13.310",
+    "lastModifiedDate": "2026-12-06T06:17:13.310",
+    "vendors": [],
+    "products": [],
+    "cvssScores": []
+  },
+  {
+    "id": "CVE-2026-145676",
+    "description": "LiteLLM before 1.83.0 contains an authentication bypass vulnerability that allows authenticated users to log in as other users by replaying exposed unsalted SHA-256 password hashes. Attackers can retrieve password hashes from the /user/info, /user/update, or /spend/users endpoints and submit them to /v2/login to escalate privileges.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145676",
+    "publishedDate": "2026-12-06T01:18:31.740",
+    "lastModifiedDate": "2026-12-06T01:18:31.740",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 8.1,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "exploitabilityScore": 2.8,
+        "impactScore": 5.2,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 8.6,
+        "version": "CVSS 4.0",
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145675",
+    "description": "BerriAI LiteLLM before 1.106.12, 1.108.x before 1.108.13, 1.109.x before 1.109.3, and 1.110.x before 1.110.2 contains an authorization flaw in the /key/info endpoint that lets non-admin virtual keys not assigned to a user read the stored records of other userless keys. Attackers holding a service-account or userless key can query keys belonging to other teams to expose their aliases, teams, allowed models, budgets, spend, and metadata.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145675",
+    "publishedDate": "2026-12-06T01:18:31.513",
+    "lastModifiedDate": "2026-12-06T01:18:31.513",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 4.3,
+        "version": "CVSS 3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "exploitabilityScore": 2.8,
+        "impactScore": 1.4,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 5.3,
+        "version": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145674",
+    "description": "BerriAI LiteLLM from 1.65.5 before 1.85.0 contains a reflected cross-site scripting vulnerability in the unauthenticated /sso/debug/callback endpoint, which reflects identity-provider fields into an inline script block via json.dumps without HTML escaping. Attackers with an IdP account can set a claim such as a display name containing </script>, complete the SSO flow, and send the callback URL to a proxy admin to steal session cookies and take over the account.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145674",
+    "publishedDate": "2026-12-06T01:18:31.337",
+    "lastModifiedDate": "2026-12-06T01:18:31.337",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 6.8,
+        "version": "CVSS 3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "exploitabilityScore": 1.6,
+        "impactScore": 5.2,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 7.6,
+        "version": "CVSS 4.0",
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145673",
+    "description": "BerriAI LiteLLM before 1.88.6, 1.89.x before 1.89.7, 1.90.x before 1.90.7, 1.91.x before 1.91.5, 1.92.x before 1.92.2, 1.93.x before 1.93.2, and 1.94.x before 1.94.3 lets authenticated users pass Vertex AI credentials in request_body to /utils/transform_request because the request-body blocklist omits vertex_ai_credentials (and before 1.85.0 did not inspect request_body). Attackers can supply a Google external_account credential to make the proxy read local files such as /proc/self/environ and send them to an attacker-controlled token_url, exposing master and provider keys, or execute commands when executable credential sources are allowed.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145673",
+    "publishedDate": "2026-12-06T01:18:31.123",
+    "lastModifiedDate": "2026-12-06T01:18:31.123",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 8.1,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "exploitabilityScore": 2.8,
+        "impactScore": 5.2,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 8.6,
+        "version": "CVSS 4.0",
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145672",
+    "description": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file path that the proxy reads and sends to an attacker-chosen URL. Remote attackers can exfiltrate /proc/self/environ to obtain LITELLM_MASTER_KEY and provider API keys, gaining full admin access to the proxy.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145672",
+    "publishedDate": "2026-12-06T01:18:30.943",
+    "lastModifiedDate": "2026-12-06T01:18:30.943",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 10,
+        "version": "CVSS 3.1",
+        "severity": "CRITICAL",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "exploitabilityScore": 3.9,
+        "impactScore": 6,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 10,
+        "version": "CVSS 4.0",
+        "severity": "CRITICAL",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145671",
+    "description": "BerriAI LiteLLM before 1.106.9, and later branches before 1.108.6, 1.109.1, and 1.110.0-rc.2, has an incomplete proxy request-body blocklist that omits Azure Entra ID credential parameters. An authenticated user with access to an Azure model can set client_id to an environment variable reference in /v1/chat/completions or /v1/images/generations requests, leaking secrets such as LITELLM_MASTER_KEY via Entra error messages.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145671",
+    "publishedDate": "2026-12-06T01:18:30.760",
+    "lastModifiedDate": "2026-12-06T01:18:30.760",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 7.7,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+        "exploitabilityScore": 3.1,
+        "impactScore": 4,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 8.3,
+        "version": "CVSS 4.0",
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145668",
+    "description": "pyLoad from 0.5.0b3.dev1 before 0.5.0b3.dev102 contains an improper authorization vulnerability that allows any authenticated user to verify administrator credentials through the getUserData and get_userdata API endpoints. Attackers holding zero permission bits can brute-force the admin password without lockout, rotating X-Forwarded-For to bypass rate limiting and take over the administrator account.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145668",
+    "publishedDate": "2026-12-06T01:18:30.567",
+    "lastModifiedDate": "2026-12-06T01:18:30.717",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 8.1,
+        "version": "CVSS 3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "exploitabilityScore": 2.8,
+        "impactScore": 5.2,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 8.6,
+        "version": "CVSS 4.0",
+        "severity": "HIGH",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145667",
+    "description": "pyLoad (pyload-ng) before 0.5.0b3.dev102 preserves setuid/setgid mode bits on extracted regular files because UnTar._safe_extractall calls tarfile.extractall without a filter argument, which defaults to fully_trusted on Python 3.9-3.13. Attackers can deliver a crafted tar download that ExtractArchive extracts with setuid intact, leaving a setuid-root binary on root-run instances that enables local privilege escalation.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145667",
+    "publishedDate": "2026-12-06T01:18:30.360",
+    "lastModifiedDate": "2026-12-06T01:18:30.520",
     "vendors": [],
     "products": [],
     "cvssScores": [
@@ -325,203 +395,103 @@
         "score": 7.5,
         "version": "CVSS 3.1",
         "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 3.6,
-        "source": "audit@patchstack.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-141056",
-    "description": "Deserialization of Untrusted Data vulnerability in ExpressTech Quiz And Survey Master quiz-master-next allows Object Injection.This issue affects Quiz And Survey Master: from n/a before 11.3.3.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-141056",
-    "publishedDate": "2026-12-05T16:18:24.240",
-    "lastModifiedDate": "2026-12-05T23:18:33.450",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 9.8,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "exploitabilityScore": 1.6,
         "impactScore": 5.9,
-        "source": "audit@patchstack.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-141014",
-    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Exactly WWW LLC EWWW Image Optimizer ewww-image-optimizer allows Stored XSS.This issue affects EWWW Image Optimizer: from n/a before 8.9.3.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-141014",
-    "publishedDate": "2026-12-05T16:18:22.153",
-    "lastModifiedDate": "2026-12-05T23:18:33.313",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
+        "source": "disclosure@vulncheck.com"
+      },
       {
-        "score": 7.1,
-        "version": "CVSS 3.1",
+        "score": 7.7,
+        "version": "CVSS 4.0",
         "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "exploitabilityScore": 2.8,
-        "impactScore": 3.7,
-        "source": "audit@patchstack.com"
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
       }
     ]
   },
   {
-    "id": "CVE-2026-137989",
-    "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in SpeedyCache SpeedyCache speedycache allows Code Injection.This issue affects SpeedyCache: from n/a before 1.4.4.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-137989",
-    "publishedDate": "2026-12-05T16:18:14.960",
-    "lastModifiedDate": "2026-12-05T23:18:33.167",
+    "id": "CVE-2026-145666",
+    "description": "pyLoad before 0.5.0b3.dev102 contains a server-side request forgery vulnerability in SafeAiaChaser because is_global_host() validates only IPv4 addresses and never pins them. Authenticated users can submit HTTPS links whose certificate AIA CA-issuers URI uses private AAAA records or DNS rebinding to send blind requests to internal hosts.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145666",
+    "publishedDate": "2026-12-06T01:18:30.163",
+    "lastModifiedDate": "2026-12-06T01:18:30.313",
     "vendors": [],
     "products": [],
     "cvssScores": [
       {
-        "score": 6.5,
+        "score": 5,
         "version": "CVSS 3.1",
         "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-        "exploitabilityScore": 3.9,
-        "impactScore": 2.5,
-        "source": "audit@patchstack.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-136050",
-    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bold Grid W3 Total Cache w3-total-cache allows Stored XSS.This issue affects W3 Total Cache: from n/a before 2.11.1.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-136050",
-    "publishedDate": "2026-12-05T16:18:12.660",
-    "lastModifiedDate": "2026-12-05T23:18:32.787",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 7.1,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "exploitabilityScore": 2.8,
-        "impactScore": 3.7,
-        "source": "audit@patchstack.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-145577",
-    "description": "SQLite before 3.54.0 contains an authorizer bypass vulnerability in xferOptimization() that allows attackers to read protected tables by skipping SQLITE_SELECT and SQLITE_READ authorizer checks. Attackers submitting untrusted SQL can run INSERT INTO dst SELECT * FROM src into a schema-compatible table to copy rows the authorizer denies and read them.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145577",
-    "publishedDate": "2026-12-05T15:17:36.483",
-    "lastModifiedDate": "2026-12-05T15:17:36.633",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 2.5,
-        "version": "CVSS 3.1",
-        "severity": "LOW",
-        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
-        "exploitabilityScore": 1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N",
+        "exploitabilityScore": 3.1,
         "impactScore": 1.4,
         "source": "disclosure@vulncheck.com"
       },
-      {
-        "score": 2,
-        "version": "CVSS 4.0",
-        "severity": "LOW",
-        "vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-145576",
-    "description": "SQLite 3.23.0 before 3.53.2 contains a heap buffer over-read vulnerability in the zipfile extension that allows attackers to leak heap memory via embedded NUL bytes in ZIP entry filenames. Attackers can supply a crafted ZIP archive that, when modified and committed through the zipfile virtual table, causes zipfileSerializeCDS() to copy up to 64 KiB of adjacent heap memory into the rewritten archive.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145576",
-    "publishedDate": "2026-12-05T15:17:36.283",
-    "lastModifiedDate": "2026-12-05T15:17:36.440",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 3.3,
-        "version": "CVSS 3.1",
-        "severity": "LOW",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
-        "exploitabilityScore": 1.8,
-        "impactScore": 1.4,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 4.8,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-145575",
-    "description": "HAXcms Node.js 25.0.0 before 26.11.0 contains a stored cross-site scripting vulnerability that allows authenticated users with media upload permission to bypass the files/ HTML download guard using percent-encoded paths. Attackers can upload an HTML file containing script and send victims links like /files/evil%2ehtml, which are served inline as text/html, executing script in the HAXcms origin with the victim's session context.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145575",
-    "publishedDate": "2026-12-05T15:17:36.103",
-    "lastModifiedDate": "2026-12-05T15:17:36.103",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
-      {
-        "score": 5.4,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
-        "exploitabilityScore": 2.3,
-        "impactScore": 2.7,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 5.1,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
-  },
-  {
-    "id": "CVE-2026-145574",
-    "description": "Maddy 0.5.0 before 0.9.7 contains a timing discrepancy in the auth.ldap AuthPlain search mode that allows unauthenticated attackers to enumerate LDAP usernames. Attackers can send SMTP or IMAP AUTH PLAIN attempts and measure the extra LDAP bind latency to identify valid usernames for targeted password guessing.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145574",
-    "publishedDate": "2026-12-05T15:17:35.920",
-    "lastModifiedDate": "2026-12-05T15:17:35.920",
-    "vendors": [],
-    "products": [],
-    "cvssScores": [
       {
         "score": 5.3,
+        "version": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145665",
+    "description": "pyLoad before 0.5.0b3.dev102 contains an improper handling of highly compressed data vulnerability that allows remote attackers to exhaust disk space through unbounded archive extraction. Attackers can trick victims into downloading small nested zip bombs that the ExtractArchive addon recursively extracts without size, depth, or free-space checks, filling the storage volume and crashing pyLoad.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145665",
+    "publishedDate": "2026-12-06T01:18:29.963",
+    "lastModifiedDate": "2026-12-06T01:18:30.113",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 5.9,
         "version": "CVSS 3.1",
         "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "exploitabilityScore": 3.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:H",
+        "exploitabilityScore": 1.6,
+        "impactScore": 4.2,
+        "source": "disclosure@vulncheck.com"
+      },
+      {
+        "score": 6,
+        "version": "CVSS 4.0",
+        "severity": "MEDIUM",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "exploitabilityScore": null,
+        "impactScore": null,
+        "source": "disclosure@vulncheck.com"
+      }
+    ]
+  },
+  {
+    "id": "CVE-2026-145664",
+    "description": "pyLoad before 0.5.0b3.dev103 contains a server-side request forgery vulnerability in the XDCC downloader that connects a raw TCP socket to an unvalidated IP from a DCC SEND message. An authenticated user with ADD permission can submit an xdcc:// URL to an attacker-controlled IRC server that replies with any internal IP, letting pyLoad probe internal services and capture connection banners.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-145664",
+    "publishedDate": "2026-12-06T01:18:29.770",
+    "lastModifiedDate": "2026-12-06T01:18:29.910",
+    "vendors": [],
+    "products": [],
+    "cvssScores": [
+      {
+        "score": 5,
+        "version": "CVSS 3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N",
+        "exploitabilityScore": 3.1,
         "impactScore": 1.4,
         "source": "disclosure@vulncheck.com"
       },
       {
-        "score": 6.9,
+        "score": 5.3,
         "version": "CVSS 4.0",
         "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
         "exploitabilityScore": null,
         "impactScore": null,
         "source": "disclosure@vulncheck.com"
