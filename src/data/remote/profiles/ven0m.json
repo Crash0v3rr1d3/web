@@ -6,9 +6,33 @@
     {
       "available": false,
       "enabled": true,
+      "fqdn": "xtwrr7fepxycibq2tvlt3gmiavrswx4vahdkxp4rt4j4xkh2uhc5r6ad.onion",
+      "slug": "http://xtwrr7fepxycibq2tvlt3gmiavrswx4vahdkxp4rt4j4xkh2uhc5r6ad.onion",
+      "title": "",
+      "type": "Files"
+    },
+    {
+      "available": true,
+      "enabled": true,
+      "fqdn": "yc5savrbex2pkwjoezocywgb6dre2ff4yjrax5gjlnzd7rpj3q6tqnid.onion",
+      "slug": "http://yc5savrbex2pkwjoezocywgb6dre2ff4yjrax5gjlnzd7rpj3q6tqnid.onion",
+      "title": ".",
+      "type": "Files"
+    },
+    {
+      "available": false,
+      "enabled": true,
       "fqdn": "p7zgn7ykqtdcg62z4mic7f6a4l5m7z6rvyruoml2h6cbj2yq73t4i3yd.onion",
       "slug": "http://p7zgn7ykqtdcg62z4mic7f6a4l5m7z6rvyruoml2h6cbj2yq73t4i3yd.onion",
       "title": "",
+      "type": "Files"
+    },
+    {
+      "available": true,
+      "enabled": true,
+      "fqdn": "23llwezw3gzjskpfnl46zlkexkuzjkzz2n2csklnz7jtlvqo3qfww7qd.onion",
+      "slug": "http://23llwezw3gzjskpfnl46zlkexkuzjkzz2n2csklnz7jtlvqo3qfww7qd.onion",
+      "title": ".",
       "type": "Files"
     },
     {
@@ -20,17 +44,49 @@
       "type": "DLS"
     },
     {
-      "available": false,
+      "available": true,
       "enabled": true,
-      "fqdn": "xtwrr7fepxycibq2tvlt3gmiavrswx4vahdkxp4rt4j4xkh2uhc5r6ad.onion",
-      "slug": "http://xtwrr7fepxycibq2tvlt3gmiavrswx4vahdkxp4rt4j4xkh2uhc5r6ad.onion",
-      "title": "",
+      "fqdn": "g5dbjbzn2hifmgssxar66xn34wjnt5mco7crmmdhj4kqbvuwooba5fyd.onion",
+      "slug": "http://g5dbjbzn2hifmgssxar66xn34wjnt5mco7crmmdhj4kqbvuwooba5fyd.onion",
+      "title": ".",
       "type": "Files"
     }
   ],
   "name": "ven0m",
   "tools": [],
   "ttps": [
+    {
+      "tactic_id": "TA0003",
+      "tactic_name": "Persistence",
+      "techniques": [
+        {
+          "technique_details": "Per SOC Prime (Apr 2026) summarizing Ransom-ISAC DFIR report (Feb 2026), single-source: scheduled task periodically re-displays the ransom note; startup task loads the driver.",
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task"
+        },
+        {
+          "technique_details": "Per SOC Prime (Apr 2026) summarizing Ransom-ISAC DFIR report (Feb 2026), single-source: creates the \"Ven0mDrv\" service with sc.exe to load the copied ven0m.sys driver.",
+          "technique_id": "T1543.003",
+          "technique_name": "Windows Service"
+        },
+        {
+          "technique_details": "Per SOC Prime (Apr 2026) summarizing Ransom-ISAC DFIR report (Feb 2026), single-source: modifies the Winlogon Userinit registry value to load a malicious DLL at logon.",
+          "technique_id": "T1547.004",
+          "technique_name": "Winlogon Helper DLL"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0004",
+      "tactic_name": "Privilege Escalation",
+      "techniques": [
+        {
+          "technique_details": "Per SOC Prime (Apr 2026) summarizing Ransom-ISAC DFIR report (Feb 2026), single-source: UAC bypass by hijacking the slui.exe DelegateExecute registry handler.",
+          "technique_id": "T1548.002",
+          "technique_name": "Bypass User Account Control"
+        }
+      ]
+    },
     {
       "tactic_id": "TA0006",
       "tactic_name": "Credential Access",
@@ -61,6 +117,27 @@
           "technique_details": "Claimed by the group on its leak site FAQ (Dec 2026), not independently confirmed: \"We don't just encrypt, we dissect\" and offers a decryption key/tool on payment.",
           "technique_id": "T1486",
           "technique_name": "Data Encrypted for Impact"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0112",
+      "tactic_name": "Defense Impairment",
+      "techniques": [
+        {
+          "technique_details": "Per SOC Prime (Apr 2026) summarizing Ransom-ISAC DFIR report (Feb 2026), single-source: modifies code signing policy to load vulnerable IObit driver IMFForceDelete.sys (CVE-2025-26125).",
+          "technique_id": "T1553.006",
+          "technique_name": "Code Signing Policy Modification"
+        },
+        {
+          "technique_details": "Per SOC Prime (Apr 2026) summarizing Ransom-ISAC DFIR report (Feb 2026), single-source: deletes Microsoft Defender binaries using the vulnerable driver.",
+          "technique_id": "T1685",
+          "technique_name": "Disable or Modify Tools"
+        },
+        {
+          "technique_details": "Per SOC Prime (Apr 2026) summarizing Ransom-ISAC DFIR report (Feb 2026), single-source: BYOVD: abuses IMFForceDelete.sys (CVE-2025-26125) via IOCTLs to tamper with security tooling.",
+          "technique_id": "T1687",
+          "technique_name": "Exploitation for Defense Impairment"
         }
       ]
     }
