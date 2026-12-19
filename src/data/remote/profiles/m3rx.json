@@ -22,6 +22,121 @@
   ],
   "name": "m3rx",
   "tools": [],
-  "ttps": [],
+  "ttps": [
+    {
+      "tactic_id": "TA0002",
+      "tactic_name": "Execution",
+      "techniques": [
+        {
+          "technique_details": "VSS delete shellcode via WMI COM (§7).",
+          "technique_id": "T1047",
+          "technique_name": "Windows Management Instrumentation"
+        },
+        {
+          "technique_details": "powershell.exe -c for self-delete.",
+          "technique_id": "T1059.001",
+          "technique_name": "Command and Scripting Interpreter: PowerShell"
+        },
+        {
+          "technique_details": "Heavy usage via golang.org/x/sys/windows and dynamic LazyProc.",
+          "technique_id": "T1106",
+          "technique_name": "Native API"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0005",
+      "tactic_name": "Stealth",
+      "techniques": [
+        {
+          "technique_details": "Config + shellcode gzip-compressed (hides strings in plain sight).",
+          "technique_id": "T1027",
+          "technique_name": "Obfuscated Files or Information"
+        },
+        {
+          "technique_details": "LazyDLL + LazyProc.Find (= LoadLibrary + GetProcAddress) for 17 dynamic DLLs.",
+          "technique_id": "T1027.007",
+          "technique_name": "Obfuscated Files or Information: Dynamic API Resolution"
+        },
+        {
+          "technique_details": "PowerShell self-delete one-liner built by runtime concatenation.",
+          "technique_id": "T1027.010",
+          "technique_name": "Obfuscated Files or Information: Command Obfuscation"
+        },
+        {
+          "technique_details": "Self-injection in the Go process: VirtualProtect(PAGE_EXECUTE_READWRITE) + CreateThread on the decompressed buffer.",
+          "technique_id": "T1055",
+          "technique_name": "Process Injection"
+        },
+        {
+          "technique_details": "Combination of self-delete + empty recycle bin + no Windows event logs.",
+          "technique_id": "T1070",
+          "technique_name": "Indicator Removal"
+        },
+        {
+          "technique_details": "main.self_delete (PowerShell secure overwrite + Remove-Item, §10.4); main.empty_recycle_bin (§10.5).",
+          "technique_id": "T1070.004",
+          "technique_name": "Indicator Removal: File Deletion"
+        },
+        {
+          "technique_details": "Config gzip+gob (§5.1); shellcode gzip (§7).",
+          "technique_id": "T1140",
+          "technique_name": "Deobfuscate/Decode Files or Information"
+        },
+        {
+          "technique_details": "check_admin (integrity level >= HIGH): refuses to run otherwise (§10.2).",
+          "technique_id": "T1480",
+          "technique_name": "Execution Guardrails"
+        },
+        {
+          "technique_details": "ShowWindow(HWND, SW_HIDE) (-hide flag).",
+          "technique_id": "T1564.003",
+          "technique_name": "Hide Artifacts: Hidden Window"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0007",
+      "tactic_name": "Discovery",
+      "techniques": [
+        {
+          "technique_details": "os.Hostname() (for mutex); GetDriveTypeW (for drive filtering); GetTokenInformation(TokenIntegrityLevel).",
+          "technique_id": "T1082",
+          "technique_name": "System Information Discovery"
+        },
+        {
+          "technique_details": "main.local_walk (recursive os.ReadDir).",
+          "technique_id": "T1083",
+          "technique_name": "File and Directory Discovery"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0040",
+      "tactic_name": "Impact",
+      "techniques": [
+        {
+          "technique_details": "-fast or -perc 100 completely overwrites all targeted data.",
+          "technique_id": "T1485",
+          "technique_name": "Data Destruction"
+        },
+        {
+          "technique_details": "Per-file AES-256-CTR (§5.2) + AES-256-GCM wrap (§5.3) with X25519 ECDH (§5.1).",
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact"
+        },
+        {
+          "technique_details": "main.delete_shadow: WMI shellcode calling Win32_ShadowCopy.Delete() (§7).",
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery"
+        },
+        {
+          "technique_details": "Ransom note asks for BTC payment via a Tor portal.",
+          "technique_id": "T1657",
+          "technique_name": "Financial Theft"
+        }
+      ]
+    }
+  ],
   "url": "https://www.ransomware.live/group/m3rx"
 }

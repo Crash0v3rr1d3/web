@@ -6,6 +6,14 @@
     {
       "available": false,
       "enabled": false,
+      "fqdn": "vectordntlcrlmfkcm4alni734tbcrnd5lk44v6sp4lqal6noqrgnbyd.onion",
+      "slug": "http://vectordntlcrlmfkcm4alni734tbcrnd5lk44v6sp4lqal6noqrgnbyd.onion",
+      "title": "VECT RANSOMWARE // DATA ARCHIVE",
+      "type": "DLS"
+    },
+    {
+      "available": false,
+      "enabled": false,
       "fqdn": "bu7zr6fotni3qxxoxlcmpikwtp5mjzy7jkxt7akflnm2kwkbdtgtjuid.onion",
       "slug": "http://bu7zr6fotni3qxxoxlcmpikwtp5mjzy7jkxt7akflnm2kwkbdtgtjuid.onion",
       "title": "VECT RANSOMWARE // DATA ARCHIVE",
@@ -18,18 +26,169 @@
       "slug": "http://breach5yz2b5lepmq4gaqwcon3jippw3bislhvvdavem5git55sy2nid.onion",
       "title": "",
       "type": "DLS"
-    },
-    {
-      "available": false,
-      "enabled": false,
-      "fqdn": "vectordntlcrlmfkcm4alni734tbcrnd5lk44v6sp4lqal6noqrgnbyd.onion",
-      "slug": "http://vectordntlcrlmfkcm4alni734tbcrnd5lk44v6sp4lqal6noqrgnbyd.onion",
-      "title": "VECT RANSOMWARE // DATA ARCHIVE",
-      "type": "DLS"
     }
   ],
   "name": "vect",
   "tools": [],
-  "ttps": [],
+  "ttps": [
+    {
+      "tactic_id": "TA0002",
+      "tactic_name": "Execution",
+      "techniques": [
+        {
+          "technique_details": "Invoke-WmiMethod -Class Win32_Process -Name Create (techniques 3, 4) and Invoke-CimMethod -ClassName Win32_Process -MethodName Create (technique 5).",
+          "technique_id": "T1047",
+          "technique_name": "Windows Management Instrumentation"
+        },
+        {
+          "technique_details": "Native schtasks.exe /ru SYSTEM (technique 9) and CIM-DCOM Register-ScheduledTask with SYSTEM principal (technique 10).",
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task/Job: Scheduled Task"
+        },
+        {
+          "technique_details": "All ten lateral-movement techniques invoke powershell.exe; the Defender-disable command also runs through PowerShell.",
+          "technique_id": "T1059.001",
+          "technique_name": "Command and Scripting Interpreter: PowerShell"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0003",
+      "tactic_name": "Persistence",
+      "techniques": [
+        {
+          "technique_details": "sc.exe \\\\$pc create ... start ... delete ... (technique 8).",
+          "technique_id": "T1543.003",
+          "technique_name": "Create or Modify System Process: Windows Service"
+        },
+        {
+          "technique_details": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run.",
+          "technique_id": "T1547.001",
+          "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0004",
+      "tactic_name": "Privilege Escalation",
+      "techniques": [
+        {
+          "technique_details": "Operator-supplied credentials consumed via --creds <path>.",
+          "technique_id": "T1078.002",
+          "technique_name": "Valid Accounts: Domain Accounts"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0005",
+      "tactic_name": "Stealth",
+      "techniques": [
+        {
+          "technique_details": "DeleteFileA on %APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt.",
+          "technique_id": "T1070.003",
+          "technique_name": "Indicator Removal: Clear Command History"
+        },
+        {
+          "technique_details": "Self-delete via a detached cmd /c ping 127.0.0.1 & del process.",
+          "technique_id": "T1070.004",
+          "technique_name": "Indicator Removal: File Deletion"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0007",
+      "tactic_name": "Discovery",
+      "techniques": [
+        {
+          "technique_details": "LDAP/ADSI search [adsisearcher]'objectCategory=computer'.FindAll().",
+          "technique_id": "T1018",
+          "technique_name": "Remote System Discovery"
+        },
+        {
+          "technique_details": "CreateToolhelp32Snapshot + Process32FirstW/Process32NextW for the kill list.",
+          "technique_id": "T1057",
+          "technique_name": "Process Discovery"
+        },
+        {
+          "technique_details": "NetShareEnum per host plus WNetOpenEnumA(GLOBALNET, DISK) + WNetEnumResourceA.",
+          "technique_id": "T1135",
+          "technique_name": "Network Share Discovery"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0008",
+      "tactic_name": "Lateral Movement",
+      "techniques": [
+        {
+          "technique_details": "Drops the binary at \\\\<host>\\C$\\ProgramData\\<filename> (techniques 1, 2, 8, plus pre-stage in 3-7, 9, 10).",
+          "technique_id": "T1021.002",
+          "technique_name": "Remote Services: SMB/Windows Admin Shares"
+        },
+        {
+          "technique_details": "MMC20.Application DCOM (technique 6), CIM-over-DCOM session (techniques 5, 10).",
+          "technique_id": "T1021.003",
+          "technique_name": "Remote Services: Distributed Component Object Model"
+        },
+        {
+          "technique_details": "Invoke-Command over WinRM (technique 7).",
+          "technique_id": "T1021.006",
+          "technique_name": "Remote Services: Windows Remote Management"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0040",
+      "tactic_name": "Impact",
+      "techniques": [
+        {
+          "technique_details": "Indirect: for files larger than 128 KiB, a lost-nonce flaw makes ~75% of the file content cryptographically unrecoverable even with the master key. The malware is more destructive than its author appears to intend.",
+          "technique_id": "T1485",
+          "technique_name": "Data Destruction"
+        },
+        {
+          "technique_details": "ChaCha20 file encryption with a universal hardcoded 256-bit key.",
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact"
+        },
+        {
+          "technique_details": "28 services targeted via the SCM.",
+          "technique_id": "T1489",
+          "technique_name": "Service Stop"
+        },
+        {
+          "technique_details": "vssadmin delete shadows /all /quiet; bcdedit /set safeboot minimal (when --force-safemode).",
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery"
+        },
+        {
+          "technique_details": "Desktop wallpaper replacement via SystemParametersInfoW(SPI_SETDESKWALLPAPER).",
+          "technique_id": "T1491.001",
+          "technique_name": "Defacement: Internal Defacement"
+        },
+        {
+          "technique_details": "The ransom note claims double extortion (data theft), but this binary does not implement data theft.",
+          "technique_id": "T1657",
+          "technique_name": "Financial Theft"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0112",
+      "tactic_name": "Defense Impairment",
+      "techniques": [
+        {
+          "technique_details": "Set-MpPreference -DisableRealtimeMonitoring ... (four flags disabled in one PowerShell call).",
+          "technique_id": "T1562.001",
+          "technique_name": "Impair Defenses: Disable or Modify Tools"
+        },
+        {
+          "technique_details": "Safe Mode autostart: HKLM\\SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\Minimal\\<basename>.exe and ...\\Network\\<basename>.exe, combined with bcdedit /set safeboot minimal (when --force-safemode).",
+          "technique_id": "T1562.009",
+          "technique_name": "Impair Defenses: Safe Mode Boot"
+        }
+      ]
+    }
+  ],
   "url": "https://www.ransomware.live/group/vect"
 }

@@ -12,20 +12,36 @@
       "type": "Files"
     },
     {
+      "available": true,
+      "enabled": true,
+      "fqdn": "ijexszhscln27nl263lmcd7tx3jttkhm4wjhd4e3y6r4csdbfyeprvid.onion",
+      "slug": "http://ijexszhscln27nl263lmcd7tx3jttkhm4wjhd4e3y6r4csdbfyeprvid.onion",
+      "title": "Negotiation Chat",
+      "type": "Chat"
+    },
+    {
+      "available": false,
+      "enabled": true,
+      "fqdn": "fofss3tzlhqgr3zpitf4ucbjlyj6ia6czuyjxqweo6o5c7iwwd5vdoad.onion",
+      "slug": "http://fofss3tzlhqgr3zpitf4ucbjlyj6ia6czuyjxqweo6o5c7iwwd5vdoad.onion",
+      "title": "",
+      "type": "Files"
+    },
+    {
+      "available": false,
+      "enabled": true,
+      "fqdn": "bxd5wnvfssoxzzzedu3gvpghzdcnwq7bzqg2ysekhwm5u3o4orfovjad.onion",
+      "slug": "http://bxd5wnvfssoxzzzedu3gvpghzdcnwq7bzqg2ysekhwm5u3o4orfovjad.onion",
+      "title": "",
+      "type": "Files"
+    },
+    {
       "available": false,
       "enabled": true,
       "fqdn": "ibs6elxm3n6pl4uco5q72frlot4pvuksliev7xkylww5gfdnrjcro4id.onion",
       "slug": "http://ibs6elxm3n6pl4uco5q72frlot4pvuksliev7xkylww5gfdnrjcro4id.onion",
       "title": "",
       "type": "Files"
-    },
-    {
-      "available": true,
-      "enabled": true,
-      "fqdn": "u6lieui2dakbctcjea2bz4r4q32r7t36nwljovqbv7mxs6o2smgxixid.onion",
-      "slug": "http://u6lieui2dakbctcjea2bz4r4q32r7t36nwljovqbv7mxs6o2smgxixid.onion",
-      "title": "Aur0ra Blog",
-      "type": "DLS"
     },
     {
       "available": false,
@@ -44,32 +60,102 @@
       "type": "Files"
     },
     {
-      "available": false,
-      "enabled": true,
-      "fqdn": "bxd5wnvfssoxzzzedu3gvpghzdcnwq7bzqg2ysekhwm5u3o4orfovjad.onion",
-      "slug": "http://bxd5wnvfssoxzzzedu3gvpghzdcnwq7bzqg2ysekhwm5u3o4orfovjad.onion",
-      "title": "",
-      "type": "Files"
-    },
-    {
-      "available": false,
-      "enabled": true,
-      "fqdn": "fofss3tzlhqgr3zpitf4ucbjlyj6ia6czuyjxqweo6o5c7iwwd5vdoad.onion",
-      "slug": "http://fofss3tzlhqgr3zpitf4ucbjlyj6ia6czuyjxqweo6o5c7iwwd5vdoad.onion",
-      "title": "",
-      "type": "Files"
-    },
-    {
       "available": true,
       "enabled": true,
-      "fqdn": "ijexszhscln27nl263lmcd7tx3jttkhm4wjhd4e3y6r4csdbfyeprvid.onion",
-      "slug": "http://ijexszhscln27nl263lmcd7tx3jttkhm4wjhd4e3y6r4csdbfyeprvid.onion",
-      "title": "Negotiation Chat",
-      "type": "Chat"
+      "fqdn": "u6lieui2dakbctcjea2bz4r4q32r7t36nwljovqbv7mxs6o2smgxixid.onion",
+      "slug": "http://u6lieui2dakbctcjea2bz4r4q32r7t36nwljovqbv7mxs6o2smgxixid.onion",
+      "title": "Aur0ra Blog",
+      "type": "DLS"
     }
   ],
   "name": "aurora",
   "tools": [],
-  "ttps": [],
+  "ttps": [
+    {
+      "tactic_id": "TA0002",
+      "tactic_name": "Execution",
+      "techniques": [
+        {
+          "technique_details": "CreateProcessA(\"cmd.exe /C ...\") for all four recovery-inhibition commands.",
+          "technique_id": "T1059.003",
+          "technique_name": "Command and Scripting Interpreter: Windows Command Shell"
+        },
+        {
+          "technique_details": "Direct WinAPI calls throughout (no dynamic resolution).",
+          "technique_id": "T1106",
+          "technique_name": "Native API"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0004",
+      "tactic_name": "Privilege Escalation",
+      "techniques": [
+        {
+          "technique_details": "Enables SeBackupPrivilege + SeRestorePrivilege (ransom_main), SeTakeOwnershipPrivilege (fallback in open_file_take_ownership).",
+          "technique_id": "T1134",
+          "technique_name": "Access Token Manipulation"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0007",
+      "tactic_name": "Discovery",
+      "techniques": [
+        {
+          "technique_details": "RegGetValueW(HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRoot).",
+          "technique_id": "T1012",
+          "technique_name": "Query Registry"
+        },
+        {
+          "technique_details": "GetSystemInfo (CPU count), GetDriveTypeW, GetLogicalDrives, GetEnvironmentVariableW(\"SystemDrive\").",
+          "technique_id": "T1082",
+          "technique_name": "System Information Discovery"
+        },
+        {
+          "technique_details": "FindFirstFileW/FindNextFileW driven directory walker.",
+          "technique_id": "T1083",
+          "technique_name": "File and Directory Discovery"
+        },
+        {
+          "technique_details": "WNetOpenEnumW(RESOURCE_CONNECTED, RESOURCETYPE_DISK) + WNetEnumResourceW.",
+          "technique_id": "T1135",
+          "technique_name": "Network Share Discovery"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0040",
+      "tactic_name": "Impact",
+      "techniques": [
+        {
+          "technique_details": "ChaCha20 stream cipher, RSA-4096-OAEP-SHA512 key wrap, in-place encryption with a 542+N byte trailer. Intermittent encryption: auto-profile 100/80/30/15/10/5/3 % by file size, sqrt-distributed chunk positions, per-chunk disk-persisted bitmap (resume-safe).",
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact"
+        },
+        {
+          "technique_details": "vssadmin delete shadows, wmic shadowcopy delete, per-drive vssadmin resize shadowstorage /maxsize=401MB, schtasks /Change ... /SR /Disable.",
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery"
+        },
+        {
+          "technique_details": "Tor-based ransom negotiation.",
+          "technique_id": "T1657",
+          "technique_name": "Financial Theft"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0112",
+      "tactic_name": "Defense Impairment",
+      "techniques": [
+        {
+          "technique_details": "SetNamedSecurityInfoW (OWNER + DACL) on files that initially deny access; rewrites owner to Administrators.",
+          "technique_id": "T1222.001",
+          "technique_name": "File and Directory Permissions Modification: Windows File and Directory Permissions Modification"
+        }
+      ]
+    }
+  ],
   "url": "https://www.ransomware.live/group/aurora"
 }

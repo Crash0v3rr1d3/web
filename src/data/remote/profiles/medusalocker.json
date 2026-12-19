@@ -1,14 +1,22 @@
 {
   "added_date": "2022-11-15",
   "altname": "Meduzalocker",
-  "description": "Medusa is a DDoS bot written in .NET 2.0. In its current incarnation its C&C protocol is based on HTTP, while its predecessor made use of IRC.\n",
+  "description": "MedusaLocker is a ransomware family active since 2019. It is operated as a RaaS and mostly gets in through exposed RDP.<br><br>Note from Ransomware.live (December 19, 2026): MedusaLocker has posted 223 victims on its leak site in the last 7 days. Because of this unusually high volume, we keep collecting and recording the new victims, but we are not showing them on the site for now.",
   "locations": [
     {
-      "available": true,
-      "enabled": true,
-      "fqdn": "t33zoj4qwv455fog7qnb2azi5xcdxkixughmmduzbw2rtdgryqfbh6id.onion",
-      "slug": "http://t33zoj4qwv455fog7qnb2azi5xcdxkixughmmduzbw2rtdgryqfbh6id.onion",
-      "title": "File Manager",
+      "available": false,
+      "enabled": false,
+      "fqdn": "medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion",
+      "slug": "http://medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion/",
+      "title": "Human Verify",
+      "type": "DLS"
+    },
+    {
+      "available": false,
+      "enabled": false,
+      "fqdn": "z6wkgghtoawog5noty5nxulmmt2zs7c3yvwr22v4czbffdoly2kl4uad.onion",
+      "slug": "http://z6wkgghtoawog5noty5nxulmmt2zs7c3yvwr22v4czbffdoly2kl4uad.onion",
+      "title": "Ransomware blog – We will not give ourselves a name. Just watch out for the leakage of your data:)",
       "type": "DLS"
     },
     {
@@ -22,25 +30,17 @@
     {
       "available": false,
       "enabled": false,
-      "fqdn": "medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion",
-      "slug": "http://medusaxko7jxtrojdkxo66j7ck4q5tgktf7uqsqyfry4ebnxlcbkccyd.onion/",
-      "title": "Human Verify",
-      "type": "DLS"
-    },
-    {
-      "available": false,
-      "enabled": false,
       "fqdn": "95.143.191.148:3000",
       "slug": "http://95.143.191.148:3000/",
       "title": "Medusa Chat",
       "type": "Chat"
     },
     {
-      "available": false,
-      "enabled": false,
-      "fqdn": "z6wkgghtoawog5noty5nxulmmt2zs7c3yvwr22v4czbffdoly2kl4uad.onion",
-      "slug": "http://z6wkgghtoawog5noty5nxulmmt2zs7c3yvwr22v4czbffdoly2kl4uad.onion",
-      "title": "Ransomware blog – We will not give ourselves a name. Just watch out for the leakage of your data:)",
+      "available": true,
+      "enabled": true,
+      "fqdn": "t33zoj4qwv455fog7qnb2azi5xcdxkixughmmduzbw2rtdgryqfbh6id.onion",
+      "slug": "http://t33zoj4qwv455fog7qnb2azi5xcdxkixughmmduzbw2rtdgryqfbh6id.onion",
+      "title": "Verifying...",
       "type": "DLS"
     }
   ],
@@ -74,13 +74,124 @@
   ],
   "ttps": [
     {
+      "tactic_id": "TA0002",
+      "tactic_name": "Execution",
+      "techniques": [
+        {
+          "technique_details": "preRunCommands shell-out.",
+          "technique_id": "T1059.003",
+          "technique_name": "Command and Scripting Interpreter: Windows Command Shell"
+        },
+        {
+          "technique_details": "Restart Manager via RstrtMgr API (out-of-band file unlock).",
+          "technique_id": "T1106",
+          "technique_name": "Native API"
+        }
+      ]
+    },
+    {
       "tactic_id": "TA0004",
       "tactic_name": "Privilege Escalation",
       "techniques": [
         {
-          "technique_details": "",
+          "technique_details": "UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PARENT_PROCESS) with explorer.exe for the self-relaunched network-drive child.",
           "technique_id": "T1134.004",
-          "technique_name": "Parent PID Spoofing"
+          "technique_name": "Access Token Manipulation: Parent PID Spoofing"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0005",
+      "tactic_name": "Stealth",
+      "techniques": [
+        {
+          "technique_details": "ChaCha20 over PE resource id 101.",
+          "technique_id": "T1027.013",
+          "technique_name": "Obfuscated Files or Information: Encrypted/Encoded File"
+        },
+        {
+          "technique_details": "External IP included in the victim ID.",
+          "technique_id": "T1480.001",
+          "technique_name": "Execution Guardrails: Environmental Keying"
+        },
+        {
+          "technique_details": "ShowWindow(SW_HIDE) on the console.",
+          "technique_id": "T1564.003",
+          "technique_name": "Hide Artifacts: Hidden Window"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0007",
+      "tactic_name": "Discovery",
+      "techniques": [
+        {
+          "technique_details": "External IP via api.ipify.org.",
+          "technique_id": "T1016",
+          "technique_name": "System Network Configuration Discovery"
+        },
+        {
+          "technique_details": "Hostname, DNS domain, CPU model, RAM, physical disks.",
+          "technique_id": "T1082",
+          "technique_name": "System Information Discovery"
+        },
+        {
+          "technique_details": "FindFirstFileW recursion in DirWalker.",
+          "technique_id": "T1083",
+          "technique_name": "File and Directory Discovery"
+        },
+        {
+          "technique_details": "WNetGetConnectionW only (already-mapped drives).",
+          "technique_id": "T1135",
+          "technique_name": "Network Share Discovery"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0011",
+      "tactic_name": "Command and Control",
+      "techniques": [
+        {
+          "technique_details": "Single GET to api.ipify.org.",
+          "technique_id": "T1071.001",
+          "technique_name": "Application Layer Protocol: Web Protocols"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0040",
+      "tactic_name": "Impact",
+      "techniques": [
+        {
+          "technique_details": "SHEmptyRecycleBinW on each drive.",
+          "technique_id": "T1485",
+          "technique_name": "Data Destruction"
+        },
+        {
+          "technique_details": "Encrypts files on local and network drives.",
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact"
+        },
+        {
+          "technique_details": "net stop of MSSQL service variants from preRunCommands.",
+          "technique_id": "T1489",
+          "technique_name": "Service Stop"
+        },
+        {
+          "technique_details": "vssadmin Delete Shadows, wbadmin delete backup, bcdedit bootstatuspolicy ignoreallfailures.",
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0112",
+      "tactic_name": "Defense Impairment",
+      "techniques": [
+        {
+          "technique_details": "HKLM\\SOFTWARE\\PAIDMEMES used to persist the victim key.",
+          "technique_id": "T1112",
+          "technique_name": "Modify Registry"
         }
       ]
     }
