@@ -1,718 +1,252 @@
 [
   {
-    "id": "CVE-2026-152592",
-    "description": "Missing Authorization vulnerability in Knit Pay Knit Pay knit-pay allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Knit Pay: from n/a before 9.6.9.2.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-152592",
-    "publishedDate": "2026-12-22T04:18:00.780",
-    "lastModifiedDate": "2026-12-22T04:18:00.930",
+    "id": "CVE-2026-146298",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nperf/core: Don't let BPF programs read an uninitialized sample address\n\nA BPF program attached to a perf event gets a struct\nbpf_perf_event_data, and reading its addr field turns into a load from\nthe perf_sample_data the sample is being assembled in. The verifier\nallows that load no matter which fields the event samples.\n\nperf_sample_data_init() used to store the address unconditionally, so\nthe program read 0 when there was none. To touch fewer cachelines, it\nnow stores the address only when it is non-zero, and\nperf_prepare_sample() fills it in only when the event samples it\n(PERF_SAMPLE_ADDR, PHYS_ADDR or DATA_PAGE_SIZE). For all other events,\nincluding context switches, cpu-clock and hardware counters like\ncycles, the program reads whatever was left in that stack slot, often a\nkernel pointer.\n\nKernels built with CONFIG_INIT_STACK_ALL_ZERO, the default when the\ncompiler supports it, mostly hide this by clearing the struct on\nfunction entry. With INIT_STACK_ALL_PATTERN the program reads the fill\npattern instead.\n\nClear the address before running the program if nobody filled it in,\nthe same way the SIGTRAP path already checks PERF_SAMPLE_ADDR before\nusing it. Events without a BPF program are not affected.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146298",
+    "publishedDate": "2026-12-22T14:19:36.417",
+    "lastModifiedDate": "2026-12-22T14:19:36.417",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 5.3,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 1.4,
-        "source": "audit@patchstack.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156604",
-    "description": "A vulnerability was detected in TOTOLINK X6000R 9.4.0cu.1360_B20241207. Affected by this vulnerability is the function delVpnAccountCfg of the file /usr/sbin/shttpd. Performing a manipulation of the argument delRuleN results in stack-based buffer overflow. The attack can be initiated remotely. The exploit is now public and may be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156604",
-    "publishedDate": "2026-12-22T04:18:01.240",
-    "lastModifiedDate": "2026-12-22T04:18:01.507",
+    "id": "CVE-2026-146297",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nperf/core: Drop css refcount on perf_cgroup_ensure_storage() failure\n\nperf_cgroup_connect() takes a css refcount with\ncss_tryget_online_from_dir().  If perf_cgroup_ensure_storage() fails,\nthe function returns without dropping the refcount, so the css is\nnever freed and the cgroup cannot be released after rmdir.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146297",
+    "publishedDate": "2026-12-22T14:19:36.293",
+    "lastModifiedDate": "2026-12-22T14:19:36.293",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 7.5,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 3.6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 7.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157039",
-    "description": "The Zone Wallet App developed by ZONE Wallet has a Use of Weak Credentials vulnerability. Unauthenticated remote attackers can forge user identity credentials to replace a target user's biometric verification data, obtain a valid access token for that user and take over the account.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157039",
-    "publishedDate": "2026-12-22T03:18:04.220",
-    "lastModifiedDate": "2026-12-22T03:18:04.220",
+    "id": "CVE-2026-146296",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nperf/core: Fix perf_pmu_register() sysfs race\n\nOnly expose the sysfs files after fully initializing the data they expose.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146296",
+    "publishedDate": "2026-12-22T14:19:36.163",
+    "lastModifiedDate": "2026-12-22T14:19:36.163",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 9.8,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 5.9,
-        "source": "twcert@cert.org.tw"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "twcert@cert.org.tw"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157038",
-    "description": "The Zone Wallet App developed by ZONE Wallet has a Use of Weak Credentials vulnerability. Unauthenticated remote attackers can forge user identity credentials to impersonate other users, access some protected functions and change their security settings.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157038",
-    "publishedDate": "2026-12-22T03:18:04.050",
-    "lastModifiedDate": "2026-12-22T03:18:04.050",
+    "id": "CVE-2026-146295",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nperf/core: Fix perf_sample_data reuse across software events\n\ndo_perf_sw_event() passes one on-stack struct perf_sample_data to every\nmatching event. perf_prepare_sample() fills in the fields an event\nsamples, marks them in data->sample_flags and skips fields that are\nalready marked, and those marks survive from one event to the next.\n\nSo a sampling event later in the list emits the sample ID, timestamp,\npid/tid and callchain prepared for an earlier one. Its record size is\ncomputed from the earlier event's dynamic fields as well and can come\nout smaller than what is written, in which case the kernel writes past\nits ring-buffer reservation over the records that follow.\n\nTwo \"perf record -e page-faults,context-switches -c 1 -a\" sessions\nrunning at the same time hit this: the one started first gets the\nother's sample IDs and fails with \"Bad address\".\n\nCommit:\n\n   1d1bfe30dad5 (\"perf/core: Fix perf_sample_data not properly initialized for different swevents in perf_tp_event()\")\n\nfixed the same problem for tracepoints. Do the same here: initialize\nthe struct for each matching event. While at it, drop the unused 'data'\nargument of perf_swevent_match().",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146295",
+    "publishedDate": "2026-12-22T14:19:36.010",
+    "lastModifiedDate": "2026-12-22T14:19:36.010",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 7.3,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-        "exploitabilityScore": 3.9,
-        "impactScore": 3.4,
-        "source": "twcert@cert.org.tw"
-      },
-      {
-        "score": 6.9,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "twcert@cert.org.tw"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157037",
-    "description": "The Zone Wallet App developed by ZONE Wallet has a Missing Authorization vulnerability. Unauthenticated remote attackers can forge identity credentials and invoke functions not intended for them to change account binding information and take over accounts.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157037",
-    "publishedDate": "2026-12-22T03:18:03.877",
-    "lastModifiedDate": "2026-12-22T03:18:03.877",
+    "id": "CVE-2026-146294",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nperf/core: Fix UAF from remove_on_exec with perf_event_open()\n\nperf_event_open() installs the event into the target context and then\ndrops the target's exec_update_lock before linking event->owner_entry\ninto current->perf_event_list. This leaves a window in which the\ntarget can exec() while the event is live in its context but not yet\non the owner's list.\n\nIf the event has attr.remove_on_exec set, perf_event_remove_on_exec()\ndetaches it in that window through perf_remove_from_owner(), which\ndoes list_del_init(&event->owner_entry) on the not-yet-linked entry\nand clears event->owner. perf_event_open() then continues and adds\nthe now ownerless event to current->perf_event_list:\n\n  CPU 0: perf_event_open()          CPU 1: target task exec()\n  ------------------------          -------------------------\n  perf_install_in_context(event)\n  event->owner = current\n  up_read(exec_update_lock)\n                                    down_write(exec_update_lock)\n                                    perf_event_remove_on_exec()\n                                      perf_remove_from_owner(event)\n                                        list_del_init(&event->owner_entry)\n                                        event->owner = NULL\n                                    up_write(exec_update_lock)\n  list_add_tail(&event->owner_entry,\n                &current->perf_event_list)\n\nWhen the event fd is closed, perf_release() sees event->owner == NULL,\nskips unlinking owner_entry and frees the event, leaving a dangling\nentry on the opener's perf_event_list. The next walk of that list,\ne.g. perf_event_exit_task() or PR_TASK_PERF_EVENTS_{EN,DIS}ABLE,\nis a use-after-free.\n\nFix this by linking the event into current->perf_event_list before\nreleasing exec_update_lock, so exec() cannot observe the event until\nit is fully published. Lock order is exec_update_lock ->\nperf_event_mutex, the same as perf_event_exit_task() called from\nexec, so no new dependency is introduced.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146294",
+    "publishedDate": "2026-12-22T14:19:35.850",
+    "lastModifiedDate": "2026-12-22T14:19:35.850",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 9.8,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 5.9,
-        "source": "twcert@cert.org.tw"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "twcert@cert.org.tw"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157036",
-    "description": "The Zone Wallet App developed by ZONE Wallet has an Allocation of Resources Without Limits or Throttling vulnerability. Unauthenticated remote attackers can send a large number of requests to a service endpoint that has no request limits, causing delayed responses or resource exhaustion.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157036",
-    "publishedDate": "2026-12-22T03:18:03.710",
-    "lastModifiedDate": "2026-12-22T03:18:03.710",
+    "id": "CVE-2026-146293",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: core: Wait for device link removals before dropping genpd->dev\n\ngenpd->dev is embedded in struct generic_pm_domain and its release\nfunction is empty, so providers free the containing genpd with a plain\nkfree() once of_genpd_remove_last() returns, ignoring its refcount.\n\nSince genpd->dev is registered on the genpd provider bus, fw_devlink\ncreates device links to it, and those are torn down asynchronously.\nNothing made genpd_remove() wait for those teardowns, so the provider\ncould free the memory backing genpd->dev while the queued workers still\nused it.\n\nThis is reachable at boot on qrb2210, where the firmware rejects PC mode\nand psci_cpuidle_domain_probe() removes all the CPU PM domains before\nreturning -EPROBE_DEFER. The bug is asymptomatic on defconfig, but shows\nup when enabling KASAN or INIT_ON_FREE_DEFAULT_ON. In some builds, it\ncauses the kernel to crash a few hundred ms into the boot.\n\nCall device_link_wait_removal() before dropping the final reference. All\nlink removal work is queued from device_del(), via\ndevice_links_driver_cleanup() and device_links_purge(), which precedes\ngenpd_free_data(), and flush_workqueue() waits for it to complete.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146293",
+    "publishedDate": "2026-12-22T14:19:35.740",
+    "lastModifiedDate": "2026-12-22T14:19:35.740",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 7.5,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 3.6,
-        "source": "twcert@cert.org.tw"
-      },
-      {
-        "score": 8.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "twcert@cert.org.tw"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157035",
-    "description": "The Zone Wallet App developed by ZONE Wallet has an Active Debug Code vulnerability. Local attackers with access to the device can enable a debug feature left in production builds to read sensitive credential information from communication logs.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157035",
-    "publishedDate": "2026-12-22T03:18:03.523",
-    "lastModifiedDate": "2026-12-22T03:18:03.523",
+    "id": "CVE-2026-146292",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: core: clear states after freeing them\n\ngenpd_free_data() frees the genpd power states through the ->free_states()\ncallback, but leaves genpd->states and genpd->state_count pointing at the\nfreed memory.\n\nProviders that allocate the states themselves hand them over to genpd by\nsetting ->free_states().  When they fail after genpd has taken over, they\nstill run their own free helper, as psci_pd_init() and the RISC-V SBI idle\ndriver do:\n\n    remove_pd:\n            pm_genpd_remove(pd);  /* frees states via ->free_states() */\n    ...\n            dt_idle_pd_free(pd);  /* frees them again */\n\nThe second call dereferences the freed states array and frees it again,\ncausing a use-after-free and a double free.\n\nClear genpd->states and genpd->state_count once the states have been\nfreed, so that a later free helper becomes a no-op.\n\nThis issue was found by manual code inspection.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146292",
+    "publishedDate": "2026-12-22T14:19:35.627",
+    "lastModifiedDate": "2026-12-22T14:19:35.627",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 4.3,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
-        "exploitabilityScore": 0.7,
-        "impactScore": 3.6,
-        "source": "twcert@cert.org.tw"
-      },
-      {
-        "score": 5.1,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "twcert@cert.org.tw"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157034",
-    "description": "MailEnable Standard, Professional, Enterprise and Enterprise Premium before 10.63 contain a path traversal vulnerability in the Mondo WebMail interface allowing arbitrary file writes. Authenticated mailbox users can write files outside the intended directory on the server, which can lead to remote code execution.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157034",
-    "publishedDate": "2026-12-22T03:18:03.313",
-    "lastModifiedDate": "2026-12-22T03:18:03.483",
+    "id": "CVE-2026-146291",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: imx8m-blk-ctrl: Remove the power notifier on probe failure\n\nIf devm_of_platform_populate() fails, the probe returns leaving the\npower notifier registered on the bus power domain, while the memory\nholding it is released. Remove it.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146291",
+    "publishedDate": "2026-12-22T14:19:35.513",
+    "lastModifiedDate": "2026-12-22T14:19:35.513",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 8.8,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 2.8,
-        "impactScore": 5.9,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 8.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157033",
-    "description": "OpenSign before 3.3.0 contains a missing authentication vulnerability in the addadmin cloud function that allows unauthenticated attackers to obtain session tokens and create administrator accounts. Attackers can supply an existing user's email to receive a master-key loginAs session token for accounts lacking a contracts_Users profile, or create new contracts_Admin users and organizations.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157033",
-    "publishedDate": "2026-12-22T03:18:03.103",
-    "lastModifiedDate": "2026-12-22T03:18:03.273",
+    "id": "CVE-2026-146290",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npmdomain: rockchip: Roll back power-on when leaving idle fails\n\nWhen NIU idle exit fails after PMU power-on, clocks and the regulator\nreference are released while the domain remains powered. genpd treats\nit as off and may power off its parents.\n\nRequest idle again and, if successful, use the low-level power-off path\nbefore releasing resources. This preserves saved QoS and notifies\nfirmware while retaining the original error.\n\nIf rollback fails, resources are still released and genpd may power off\nthe parents.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146290",
+    "publishedDate": "2026-12-22T14:19:35.403",
+    "lastModifiedDate": "2026-12-22T14:19:35.403",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 8.2,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 4.2,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 8.8,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157032",
-    "description": "OpenSign before 3.3.1 contains an improper restriction of excessive authentication attempts vulnerability in the AuthLoginAsMail cloud function that allows unauthenticated attackers to obtain session tokens. Attackers who know a victim's email can request an OTP via SendOTPMailV1 and brute-force the 4-digit code to take over any account, including administrators.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157032",
-    "publishedDate": "2026-12-22T03:18:02.900",
-    "lastModifiedDate": "2026-12-22T03:18:03.070",
+    "id": "CVE-2026-146289",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: limit an orphan probing a zero window\n\nSince the previous commit, an orphan with data to send is kept while\nthe peer acks something, at least the window probes: a peer keeping its\nwindow closed, e.g. not reading, could then keep the orphan forever.\n\nTCP limits this for its orphans: tcp_probe_timer() aborts them instead\nof probing again after the max interval. The subflows of an MPTCP orphan\nare not orphaned: they probe again then, and back off once more, up to\ntcp_retries2. So check if TCP would have aborted them, when the close\ntimeout expires. Same with data in flight, when the peer has shrunk its\nwindow to zero: tcp_retransmit_timer() only aborts orphans then.\n\nTwo corner cases needing non-default settings are not covered, which is\nfine: an idle subflow refreshed by keepalives still keeps the orphan\nwhen the stale detection is disabled, and tcp_orphan_retries is ignored.\n\nThis was found by an AI code review agent, while reviewing the previous\ncommit. With its reproducer and a long pause, the orphan was kept until\nthe end of the pause. It is now reset as TCP does, respecting\ntcp_retries2.\n\nNote for the backports: this patch is needed with the previous one, and\nbefore v6.15, tcp_rto_max() can be replaced by TCP_RTO_MAX.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146289",
+    "publishedDate": "2026-12-22T14:19:35.290",
+    "lastModifiedDate": "2026-12-22T14:19:35.290",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 9.1,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 5.2,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157031",
-    "description": "Redis-commander 0.7.0 before 1.0.2 contains a missing authentication vulnerability in createApp() that disables authentication when only SSO JWT sign-in is configured without static HTTP Basic credentials. Unauthenticated attackers can call API v3 and legacy routes directly or obtain session tokens via /api/v3/auth/sso or empty-credential signin to read, modify, delete keys and run Redis commands.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157031",
-    "publishedDate": "2026-12-22T03:18:02.717",
-    "lastModifiedDate": "2026-12-22T03:18:02.717",
+    "id": "CVE-2026-146288",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: count orphans as TCP does\n\nThe MPTCP sockets orphaned by close() were not counted in\ntcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,\nand they were not visible in /proc/net/sockstat.\n\nThis is all the more needed since commit \"mptcp: keep an orphan while it\ncan send its data\": an orphan can then be kept longer than its close\ntimeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP\nlevel only, without moving the DATA_ACK.\n\nCount them, and as TCP does, reset an orphan when there are too many\norphans, or when TCP uses too much memory: at close(), and when its\nclose timeout expires while it is kept to send its data. This is similar\nto what tcp_out_of_resources() does from the TCP timers, without the\nstricter limit for the stalled orphans. These resets are counted in\nTCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now\nshare the TCP orphan count and limits.\n\nThis has been found by a review agent, and validated with a script\nclosing 8 connections whose peer doesn't read, with tcp_max_orphans set\nto 4: the MPTCP orphans were all kept, without being counted, while\nother orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,\nwhich also checks the limit from the timers of its orphans.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146288",
+    "publishedDate": "2026-12-22T14:19:35.177",
+    "lastModifiedDate": "2026-12-22T14:19:35.177",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 9.8,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 5.9,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157030",
-    "description": "OrchardCore through 3.0.1 contains a path traversal vulnerability in ManageMediaFolderAuthorizationHandler that allows users with ManageOwnMedia to escape their own media folder by using unresolved dot segments. Attackers can send DeleteMedia, DeleteFolder, or Upload requests with paths traversing out of their _Users folder to delete other users' media, upload into the media root, or delete it.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157030",
-    "publishedDate": "2026-12-22T03:18:02.533",
-    "lastModifiedDate": "2026-12-22T03:18:02.533",
+    "id": "CVE-2026-146287",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: don't charge a shared page twice at accept()\n\naccept() of an MPTCP connection that has already received data can leak\none page of memory cgroup charge, and the leaked charges can get the\nserver OOM killed.\n\nAt accept(), __inet_accept() charges the MPTCP socket (msk) for the\nmemory that it holds, rounded up to whole pages, and\nmptcp_graft_subflows() does the same for each subflow. A page is\nuncharged only once, when the socket that holds it releases it, so\nrounding up each socket on its own is only correct while each page\nbelongs to one socket. But for each skb that the msk takes over from a\nsubflow, it borrows skb->truesize bytes from the pages that the subflow\nreserved, so the two can share a page:\n\n    reserved by the subflow      4096 bytes  1 page\n      now held by the msk         896 bytes  charged for 1 page\n      still held by the subflow  3200 bytes  charged for 1 page\n\nThe fix used here is to keep a running sum of what the msk and its\nsubflows hold, and to let the new mptcp_charge_subflow() charge each\nsubflow only for the pages that it adds to the rounded-up sum.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\nan MPTCP server in a memory cgroup, the first byte of the client\narriving before accept(). Without this patch, 4096 bytes stayed charged\nto the memory cgroup for each connection, after its end:\n\n  SNAP label=after-1000 rounds=1000 sockets_left_in_srv=0 [...] c_sock=4096000 [...]\n  SNAP label=after-5000 rounds=5000 sockets_left_in_srv=0 [...] c_sock=20480000 [...]\n\nWith a memory limit, the original version of this patch reported that\nthe server was killed by the OOM killer after about 14,400 connections.\n\n[ Shorter comment. Commit message: how the issue was found, and its\n  symptoms. ]",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146287",
+    "publishedDate": "2026-12-22T14:19:35.057",
+    "lastModifiedDate": "2026-12-22T14:19:35.057",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 8.1,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
-        "exploitabilityScore": 2.8,
-        "impactScore": 5.2,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 7.2,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157029",
-    "description": "Part-DB before 2.22.2 contains an incorrect authorization vulnerability in UserSettingsController that lets READ_ONLY API token holders access 2FA and user settings actions. Attackers with a victim's READ_ONLY token can read backup codes, disable Google Authenticator, and enroll their own TOTP secret to take over 2FA.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157029",
-    "publishedDate": "2026-12-22T03:18:02.340",
-    "lastModifiedDate": "2026-12-22T03:18:02.500",
+    "id": "CVE-2026-146286",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: don't charge the backlog twice at accept()\n\naccept() can permanently overcharge the memory cgroup of an MPTCP\nserver, so the server can be OOM killed, if the new connection received\ndata while its MPTCP socket was locked.\n\nThe sockets of an MPTCP connection have no memory cgroup before\naccept(), which then charges the sk_forward_alloc and the sk_rmem_alloc\nof the MPTCP socket (msk) and of each subflow. mptcp_graft_subflows()\nalso charges msk->backlog_unaccounted: the truesize of the skbs that\n__mptcp_add_backlog() queued while the socket lock of the msk was held\nand their subflow had no memory cgroup. But the first charge already\ncovers each of these skbs that has not been freed, in the sk_rmem_alloc\nof its subflow or of the msk, so no later uncharge matches the extra\ncharge.\n\nThe fix used here is to remove msk->backlog_unaccounted, its charge in\nmptcp_graft_subflows() and the warning that tests it in\nmptcp_can_spool_backlog(). An RFC patch [1] removes the same lines, as\npart of another approach.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\non a kernel with the previous patch: 100,000 connections to an MPTCP\nserver in a memory cgroup. Without this patch, about 63 MB stayed\ncharged to this memory cgroup once all the connections were closed, and\nto its parent after its removal:\n\n  SNAP label=after-100000 rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 [...] c_sock=63295488 [...]\n  [...]\n  SNAP label=c-removed rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 c=removed [...] p_sock=63295488 [...]\n\nAnd about 12 MB with only 50 connections, each getting 20,000 one-byte\nsegments before accept(), new for TCP but with the same data sequence\nnumber, so the msk drops them as duplicates. Bare ACKs with RM_ADDR,\nsent at the same time, make the MPTCP worker take the socket lock, so\nthat some of these segments go through the backlog:\n\n  SNAP label=after-50 rounds=50 sockets_left_in_srv=0 tcp_mem_pages=256 [...] c_sock=12881920 [...]\n\n[ No comment change: the commit message explains why the backlog is\n  covered. Commit message: refer to the RFC [1] removing the same lines\n  + how the issue was found, and its symptoms. ]",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146286",
+    "publishedDate": "2026-12-22T14:19:34.947",
+    "lastModifiedDate": "2026-12-22T14:19:34.947",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 7.1,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
-        "exploitabilityScore": 2.8,
-        "impactScore": 4.2,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 7.1,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157028",
-    "description": "Docspell 0.36.0 before 0.44.0 contains a server-side request forgery vulnerability in OAddons.registerAddon that downloads user-supplied addon URLs before checking the allowed-urls and denied-urls lists. Authenticated users can submit crafted addon URLs to POST /api/v1/sec/addon/archive to make the server send blind GET requests to internal hosts.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157028",
-    "publishedDate": "2026-12-22T03:18:02.150",
-    "lastModifiedDate": "2026-12-22T03:18:02.150",
+    "id": "CVE-2026-146285",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: reclaim forward memory after coalescing skbs\n\nIf MPTCP sockets receive many small segments whose data stays queued,\nTCP can stall on the whole host, and an MPTCP server can be OOM killed\nin its memory cgroup, although almost no memory is in use.\n\nWhen the MPTCP socket (msk) takes over an skb from a subflow,\nmptcp_borrow_fwdmem() adds skb->truesize to the sk_forward_alloc of the\nmsk, and the subflow reserves new memory for the next skb. Both\nsk_forward_alloc and sk_rmem_alloc count against tcp_mem and the memory\ncgroup, but only sk_rmem_alloc has a limit, sk_rcvbuf, so what queueing\nthe skb does not move to sk_rmem_alloc has to be released. But\nmptcp_try_coalesce() moves only the increase in truesize of the skb that\nreceives the data, and skb_condense() in mptcp_data_queue_ofo() can\nlower skb->truesize, so the rest piles up in sk_forward_alloc.\n\nThe fix used here is to return every whole page of sk_forward_alloc with\nsk_mem_reclaim(), in mptcp_try_coalesce() once the merged skb is freed,\nand in mptcp_data_queue_ofo() once the skb is queued.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\na remote peer sends 33000 segments of one byte after a hole in the data\nsequence, which are merged in the out-of-order queue. Without this\npatch, the memory forward-allocated by the MPTCP socket -- msk_f -- grew\nwith each merged segment, above 29 MB, versus 3200 bytes with it:\n\n  SNAP label=stage1-1-connections tcp_mem_pages=7168 [...] msk_f=29445248 [...]\n  [...] OFOQueue=33000 OFOMerge=32862 [...]\n\nWith more connections, the original version of this patch reported that\nthe TCP memory went above tcp_mem[2], stalling the other TCP\nconnections, or that the memory cgroup went above its limit.\n\n[ Shorter comment. Commit message: the rest of the borrowed amount has\n  to be released + how the issue was found, and its symptoms. ]",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146285",
+    "publishedDate": "2026-12-22T14:19:34.820",
+    "lastModifiedDate": "2026-12-22T14:19:34.820",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 5.4,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
-        "exploitabilityScore": 2.8,
-        "impactScore": 2.5,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 5.3,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157027",
-    "description": "ViniPlay before 0.12.0 contains an OS command injection vulnerability in the GET /api/vod/duration route that allows authenticated non-admin users to execute commands by injecting shell syntax into the url parameter. Attackers can supply $(...) or backtick command substitution that is interpolated into an ffprobe command run via child_process.exec() to execute OS commands as the ViniPlay server process.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157027",
-    "publishedDate": "2026-12-22T03:18:01.967",
-    "lastModifiedDate": "2026-12-22T03:18:01.967",
+    "id": "CVE-2026-146284",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: wake up blocked senders when no sf left\n\nWhen an MPTCP socket moves to TCP_CLOSE because its last subflow is\nclosed, after the close timeout or not, sk_shutdown was not updated, and\nno error was set in most cases. A thread blocked in send() was then\nnever woken up for good.\n\nSet SEND_SHUTDOWN in these cases: no more data can be sent. The blocked\nsend() then returns EPIPE, as a send() called after the close timeout\nalready does. Reporting another error first, e.g. ETIMEDOUT as TCP does\nafter a timeout, would change the behaviour seen by the applications:\nthis is left for net-next.\n\nThis was reported on GitHub, with a reproducer: the only subflow dies by\nRTO, and send() was never woken up, while it returned ETIMEDOUT after a\nfew seconds with TCP. With this patch, send() returns EPIPE after the\nsubflow timeout (like TCP) and the close timeout (by default at 60\nseconds). This is also validated with new Packetdrill tests, with the\nclose timeout, and with a reset received in CLOSE_WAIT. Without this\npatch, send() stayed blocked in both cases:\n\n  close_timeout_blocked_send.pkt:24: runtime error: exiting while a blocking system call is in progress\n  close_wait_reset_blocked_send.pkt:25: runtime error: exiting while a blocking system call is in progress",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146284",
+    "publishedDate": "2026-12-22T14:19:34.670",
+    "lastModifiedDate": "2026-12-22T14:19:34.670",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 8.8,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "exploitabilityScore": 2.8,
-        "impactScore": 5.9,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 8.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-157026",
-    "description": "ReportLab before 5.1.0 contains a sandbox bypass vulnerability in rl_safe_eval that allows attackers to access restricted attributes by calling str.format_map or format on the str type. Attackers controlling expressions evaluated by rl_safe_eval, rl_safe_exec, or colors.toColor can craft format string replacement fields to read __globals__, modules, and environment variables.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-157026",
-    "publishedDate": "2026-12-22T03:18:01.790",
-    "lastModifiedDate": "2026-12-22T03:18:01.790",
+    "id": "CVE-2026-146283",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: do not cache permissive grants after enabling enforcing mode\n\nIn permissive mode avc_denied() allows a denied access and records the\ngrant in the AVC node via avc_update_node(AVC_CALLBACK_GRANT).  Enabling\nenforcing mode relies on the subsequent avc_ss_reset() to flush such\ngrants.  The enforcing check and the node update are not atomic though:\n\n  CPU A (permissive check)     CPU B (setenforce 1)  CPU C (same access)\n  avc_denied()\n    enforcing_enabled() false\n                               enforcing_set(1)\n                               avc_flush()\n                                                     cache miss,\n                                                     avc_insert()\n    avc_update_node(GRANT)\n      finds the new node\n\nToggling enforcing mode does not change the policy seqno, so the node\ninserted by CPU C has the same seqno as the decision CPU A checked, and\nthe seqno check in avc_update_node() does not catch it.  The grant then\nstays cached in enforcing mode, and subsequent checks allow the access\nwithout a denial until the node is flushed or reclaimed.  The same\napplies to extended permission grants.\n\nRecheck the enforcing mode under the bucket lock before applying a\ngrant, unless the domain is permissive.  avc_flush() takes every bucket\nlock after enforcing_set(), so an update that takes the lock after the\nflush of its bucket observes enforcing mode, while any grant applied\nbefore is removed by the flush.  The current access is still allowed,\nas it was checked before the switch; only the grant is not cached.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146283",
+    "publishedDate": "2026-12-22T14:19:34.533",
+    "lastModifiedDate": "2026-12-22T14:19:34.533",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 7.5,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "exploitabilityScore": 3.9,
-        "impactScore": 3.6,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 8.7,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156967",
-    "description": "Open Zaak 1.11.0 before 1.32.0 contains an incorrect authorization vulnerability in ExpandAuthRequired that lets authenticated API clients bypass zaaktype and confidentiality restrictions via the expand parameter. Attackers can request expanded relations like deelzaken.rollen on list, detail or _zoek endpoints to read restricted zaken, documenten, besluiten and citizens' BSN numbers.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156967",
-    "publishedDate": "2026-12-22T03:18:01.587",
-    "lastModifiedDate": "2026-12-22T03:18:01.587",
+    "id": "CVE-2026-146282",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: prevent stale AVC insertions after policy changes\n\nA cache miss can compute a decision under the old policy and pass the\nlatest_notif check in avc_insert(), then be delayed until after a policy\nchange has flushed the AVC and updated latest_notif.  Inserting the old\ndecision at that point allows subsequent cache hits to keep using the\nold permissions, including permissions revoked by the new policy.\n\nKeep security_compute_av() and avc_insert() in one RCU read-side\ncritical section.  Both selinux_policy_commit() and security_set_bools()\npublish the new policy and wait for an RCU grace period before flushing\nthe AVC.  This ensures that insertions based on the old policy finish\nbefore the flush.  The sequence-number check alone cannot provide that\nguarantee, even when it takes the notification lock.\n\nThe insertion path uses nonblocking allocations and already runs under\nRCU when called from avc_has_extended_perms(), where the new read-side\ncritical section simply nests within the existing one.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146282",
+    "publishedDate": "2026-12-22T14:19:34.410",
+    "lastModifiedDate": "2026-12-22T14:19:34.410",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 6.5,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-        "exploitabilityScore": 2.8,
-        "impactScore": 3.6,
-        "source": "disclosure@vulncheck.com"
-      },
-      {
-        "score": 7.1,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "disclosure@vulncheck.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156598",
-    "description": "A security flaw has been discovered in Elias-Black Landing-CMS up to f036d8bfa3795e797ca4201f8ef7178fe9084568. This affects an unknown function of the component Bundled Responsive File Manager. The manipulation results in missing authentication. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks. This product utilizes a rolling release system for continuous delivery, and as such, version information for affected or updated releases is not disclosed. The project was informed of the problem early through an issue report but has not responded yet.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156598",
-    "publishedDate": "2026-12-22T03:18:01.327",
-    "lastModifiedDate": "2026-12-22T03:18:01.547",
+    "id": "CVE-2026-146281",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: read the inode SID once in selinux_inode_permission()\n\nselinux_inode_permission() reads isec->sid without isec->lock. On an\nAVD cache miss it reads it three times: in task_avdcache_search(), for\navc_has_perm_noaudit(), and in task_avdcache_update(), which stores it\nas the key of the new cache entry. If the SID changes between the\nsecond and the third read, the new entry pairs the new SID with the\ndecision computed for the old SID.\n\nThe SID of an inode in use changes when selinux_task_to_inode() stores\nthe task's current SID in its /proc/<pid> inodes, which pid_revalidate()\ndoes on every lookup; when a directory is relabeled through setxattr;\nand when an invalidated label is reloaded. For example, task A walks\nthrough /proc/<pid> of task B while B executes a program with a domain\ntransition, and a lookup of /proc/<pid> by another thread stores B's\nnew SID between A's two reads. A's cache then holds the decision for\nB's old SID under B's new SID. /proc/<pid> is a directory, the only\nclass the cache holds, so A's later checks on directories with B's new\nSID use that decision until newer entries replace it, the policy\nsequence number changes, or A's own SID changes. Children that A forks\nin the meantime inherit the entry.\n\nKCSAN reports the unlocked accesses:\n\n  BUG: KCSAN: data-race in selinux_inode_permission / selinux_task_to_inode\n\n  write to 0xffff88810d82b7d4 of 4 bytes by task 4030 on cpu 0:\n   selinux_task_to_inode+0x160/0x1a0 security/selinux/hooks.c:4740\n   security_task_to_inode+0x39/0x50 security/security.c:3374\n   pid_update_inode fs/proc/base.c:2035 [inline]\n   pid_revalidate+0x82/0xb0 fs/proc/base.c:2057\n   ...\n\n  read to 0xffff88810d82b7d4 of 4 bytes by task 4029 on cpu 1:\n   selinux_inode_permission+0x3e6/0x740 security/selinux/hooks.c\n   security_inode_permission+0x73/0xb0 security/security.c:1865\n   inode_permission+0x1e3/0x3c0 fs/namei.c:661\n   ...\n\nRead isec->sid and isec->sclass once, with READ_ONCE(), and pass the\nvalues to the cache search, the AVC check, the cache update and the\naudit record. Mark the stores of the SID and the class on inodes that\nmay be in use with WRITE_ONCE(). The two values do not need to be read\ntogether under isec->lock: only directories are cached, and the class\nof a directory is SECCLASS_DIR once its label is initialized.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146281",
+    "publishedDate": "2026-12-22T14:19:34.280",
+    "lastModifiedDate": "2026-12-22T14:19:34.280",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 7.3,
-        "version": "CVSS 3.1",
-        "severity": "HIGH",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-        "exploitabilityScore": 3.9,
-        "impactScore": 3.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 5.5,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156597",
-    "description": "A vulnerability was identified in Axiomatic Systems Bento4 up to 1.6.0-641. The impacted element is the function AP4_Ac3Header::AP4_Ac3Header of the file Source/C++/Codecs/Ap4Ac3Parser.cpp of the component AC-3 Parser. The manipulation leads to out-of-bounds read. Local access is required to approach this attack. The exploit is publicly available and might be used. The identifier of the patch is af249d7d95fd6947fbb5ebd5a9d54ae1dcf0a7f6. Applying a patch is the recommended action to fix this issue.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156597",
-    "publishedDate": "2026-12-22T03:18:01.070",
-    "lastModifiedDate": "2026-12-22T03:18:01.290",
+    "id": "CVE-2026-146280",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: recheck backing files on remap_file_pages()\n\nremap_file_pages() re-runs the mmap permission check on the file that is\nalready installed in the VMA.  On a stacked filesystem that file is the\nbacking file, but the check is still the plain mmap_file hook: it checks\nthe backing inode with the caller's credentials instead of the mounter's,\nskips the intermediate backing layers, and can deny a valid remap with a\nspurious fd { use } check between the caller and the mounter domain.\n\nReuse the backing-file recheck that mprotect() performs: check the user\nfile with the caller's credentials, then every saved mounter and the\nlowest backing file with the mounter's credentials.  The helper is shared\nwith selinux_file_mprotect() so the two paths cannot drift apart again.\n\nWith an overlayfs mount and a policy that grants the user access to the\ntop-level file but no fd { use } to the mounter domain,\nremap_file_pages() fails with EACCES and logs the following denial, while\nit succeeds after this change:\n\n  avc:  denied  { use } for pid=123 comm=\"remap\"\n    scontext=...user_t tcontext=...mounter_t tclass=fd\n\nPolicies that deny the user file or a backing layer still deny the remap.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146280",
+    "publishedDate": "2026-12-22T14:19:34.153",
+    "lastModifiedDate": "2026-12-22T14:19:34.153",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 5.3,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
-        "exploitabilityScore": 1.8,
-        "impactScore": 3.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 1.9,
-        "version": "CVSS 4.0",
-        "severity": "LOW",
-        "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156596",
-    "description": "A vulnerability was determined in Axiomatic Systems Bento4 up to 1.6.0-641. The affected element is the function AP4_BitReader::ReadCache of the file Source/C++/Core/Ap4Utils.cpp of the component HEVC Parser. Executing a manipulation can lead to out-of-bounds read. It is possible to launch the attack on the local host. The exploit has been publicly disclosed and may be utilized. This patch is called 1dc8093ef78e1f997b87661661ff9b99d5e6bc45. It is advisable to implement a patch to correct this issue.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156596",
-    "publishedDate": "2026-12-22T03:18:00.750",
-    "lastModifiedDate": "2026-12-22T03:18:01.040",
+    "id": "CVE-2026-146279",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: restore the context string on -ESTALE retry\n\nsecurity_context_to_sid_core() retries the conversion when\nsidtab_context_to_sid() returns -ESTALE because a policy reload froze\nthe sidtab in the meantime.  The retry passes scontext2 to\nstring_to_context_struct() again, but that function mutates its input:\nit replaces the ':' separators with NUL bytes while parsing.  On the\nsecond pass the user field is followed by a NUL instead of a ':', so the\nparse fails with -EINVAL for any context, including a perfectly valid\none.\n\nWithout force this makes the caller see -EINVAL for a valid context.\nWith force the (pristine) saved copy gets stored as an uninterpreted,\nunmapped context, so a valid context is treated as unlabeled until the\nnext policy reload.\n\nRestore scontext2 from the caller's buffer before retrying, as\nservices_convert_context() already does for the same reason.  The\nbuffer was allocated by kmemdup_nul() with scontext_len + 1 bytes and\nthe parser never writes past the terminating NUL, so copying\nscontext_len bytes restores it exactly.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146279",
+    "publishedDate": "2026-12-22T14:19:34.020",
+    "lastModifiedDate": "2026-12-22T14:19:34.020",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 3.3,
-        "version": "CVSS 3.1",
-        "severity": "LOW",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
-        "exploitabilityScore": 1.8,
-        "impactScore": 1.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 1.9,
-        "version": "CVSS 4.0",
-        "severity": "LOW",
-        "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156595",
-    "description": "A vulnerability was found in elunez eladmin. Impacted is the function updateMenu of the file eladmin/eladmin-system/src/main/java/vip/eladmin/modules/system/rest/MenuController.java of the component Menu Management REST API. Performing a manipulation of the argument permission results in improper privilege management. Remote exploitation of the attack is possible. The exploit has been made public and could be used. Upgrading to version 3.0 is recommended to address this issue. The patch is named e682e7318b5ea9703d16a75ede727a5c55b3dd17. You should upgrade the affected component.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156595",
-    "publishedDate": "2026-12-22T03:18:00.473",
-    "lastModifiedDate": "2026-12-22T03:18:00.710",
+    "id": "CVE-2026-146278",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: zero-initialize permission name array in masked av dump\n\nsecurity_dump_masked_av() declares an on-stack array\n\n\tchar *permission_names[SEL_VEC_MAX];\n\nand only fills the entries that correspond to permissions actually\ndefined for the target class (and its common) via hashtab_map() and\ndump_masked_av_helper().  It then walks the set bits of the masked\naccess vector and logs, for each bit, permission_names[index] or the\n\"????\" fallback when the slot is NULL.\n\nThe array is never initialized, so any set bit whose index has no\ndefined permission for the class reads an uninitialized stack pointer,\nwhich is then passed to audit_log_format(\"%s\").\n\nZero-initialize the array so undefined slots are NULL and are reported\nas \"????\", exactly as the existing fallback intends.  Rejecting such AV\nrules at load time is deliberately not done here: it would break\npolicies that older toolchains legitimately produced.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146278",
+    "publishedDate": "2026-12-22T14:19:33.897",
+    "lastModifiedDate": "2026-12-22T14:19:33.897",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 4.7,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:L",
-        "exploitabilityScore": 1.2,
-        "impactScore": 3.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 2,
-        "version": "CVSS 4.0",
-        "severity": "LOW",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156603",
-    "description": "A security vulnerability has been detected in TOTOLINK X6000R 9.4.0cu.1360_B20241207. Affected is an unknown function of the file /usr/sbin/cloudupdate_check. Such manipulation leads to os command injection. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156603",
-    "publishedDate": "2026-12-22T04:18:00.973",
-    "lastModifiedDate": "2026-12-22T04:18:01.197",
+    "id": "CVE-2026-146277",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: fix uninit-value in selinux_socket_connect_helper()\n\nDuring fuzz testing, the following issue was discovered:\n\nBUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0\n net/netlabel/netlabel_kapi.c:1144\n netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144\n selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569\n selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597\n selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615\n selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052\n security_socket_connect+0x83/0x130 security/security.c:4708\n __sys_connect_file net/socket.c:2049 [inline]\n __sys_connect+0x19f/0x270 net/socket.c:2066\n __x64_sys_connect+0x3e/0x50 net/socket.c:2072\n\nLocal variable address created at:\n __sys_connect+0x94/0x270 net/socket.c:2061\n\nselinux_socket_connect_helper() does not validate addrlen against\nsizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.\nA short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read\nuninitialized sin_addr from the kernel stack.\n\nAdd addrlen validation for AF_INET and AF_INET6 before the TCP/SCTP\nblock, folding in the existing AF_UNSPEC early return. Drop the\nnow-redundant checks from inside the TCP/SCTP block.\n\nFound by Linux Verification Center (linuxtesting.org) with Syzkaller.\n\n[PM: backtrace trim due to line length, drop bogus 'Fixes:' tag]",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146277",
+    "publishedDate": "2026-12-22T14:19:33.757",
+    "lastModifiedDate": "2026-12-22T14:19:33.757",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 10,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.9,
-        "impactScore": 6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 9.3,
-        "version": "CVSS 4.0",
-        "severity": "CRITICAL",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156594",
-    "description": "A vulnerability has been found in sgl-project SGLang up to 1.0.0. This issue affects the function build_cosmos3_action_sampling_params of the file python/sglang/multimodal_gen/runtime/entrypoints/action/cosmos3.py. Such manipulation leads to allocation of resources. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The pull request to fix this issue awaits acceptance.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156594",
-    "publishedDate": "2026-12-22T02:19:14.053",
-    "lastModifiedDate": "2026-12-22T02:19:14.290",
+    "id": "CVE-2026-146276",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nselinux: check FILE__MAP when rechecking remapped backing files\n\nremap_file_pages() establishes a new mapping at a caller-chosen page\noffset, so it must pass the FILE__MAP check that mmap() performs.\nGive selinux_backing_file_recheck() a bool map argument:\nremap_file_pages() requires map on the user-visible file with the\ncaller's credentials, and on every saved layer and the lowest backing\nfile with the respective mounter's credentials. mprotect() keeps its\nexisting checks, where map is not required on any layer.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146276",
+    "publishedDate": "2026-12-22T14:19:33.627",
+    "lastModifiedDate": "2026-12-22T14:19:33.627",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 5.3,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "exploitabilityScore": 3.9,
-        "impactScore": 1.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 5.5,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156593",
-    "description": "A flaw has been found in sgl-project SGLang up to 1.0.1. This vulnerability affects the function decode_reasoning_state of the file python/sglang/srt/entrypoints/openai/responses_adapters.py of the component OpenAI Responses API. This manipulation of the argument encrypted_content causes highly compressed data. The attack may be initiated remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156593",
-    "publishedDate": "2026-12-22T02:19:13.790",
-    "lastModifiedDate": "2026-12-22T02:19:14.020",
+    "id": "CVE-2026-146275",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: compress: fix LZ77 match length on big-endian\n\nlz77_match_len() XORs two 64-bit words read with get_unaligned() and\ntakes count_trailing_zeros(diff) >> 3 as the number of equal leading\nbytes. That is only right when the words are read little-endian. On a\nbig-endian machine the lowest bits hold the last byte of the word, so\nthe result counts equal bytes from the wrong end and can be longer or\nshorter than the real match.\n\nA longer result makes the compressor emit a match that is not in the\ndata. A shorter one is worse. smb_lz77_compress() only checks that the\nfirst four bytes match, so when one of bytes 4-7 differs,\nlz77_match_len() can return 0, 1 or 2, and lz77_encode_match() computes\nlen - 3, which wraps. A length of 0 leaves @srcp where it is, the next\nlookup finds that same position, and the rest of the input is encoded\nas one match at distance 0. A length of 1 or 2 is encoded in 9 or 10\nbytes while the input advances by 1 or 2 bytes. The main loop does not\ncheck @dstp against the end of the buffer, because\nsmb_lz77_compressed_alloc_size() is meant to cover the worst case, so\ninput that hits this often writes far past the buffer.\n\nksmbd compresses READ responses, SMB2 header included, for any client\nthat negotiates LZ77 and sets SMB2_READFLAG_REQUEST_COMPRESSED. On a\nbig-endian server the header alone usually produces such a match, and\nthe response does not decompress to the file data. Most of the header\nfields involved are copied from the request, so a user who can write a\nfile can choose them so that the compressor reaches the file data and\noverflows a kernel heap buffer. The SMB client compresses WRITE data\nwith the same code.\n\nRead the words little-endian. Little-endian builds are unchanged.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146275",
+    "publishedDate": "2026-12-22T14:19:33.497",
+    "lastModifiedDate": "2026-12-22T14:19:33.497",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 5.3,
-        "version": "CVSS 3.1",
-        "severity": "MEDIUM",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "exploitabilityScore": 3.9,
-        "impactScore": 1.4,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 5.5,
-        "version": "CVSS 4.0",
-        "severity": "MEDIUM",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   },
   {
-    "id": "CVE-2026-156591",
-    "description": "A vulnerability was detected in D-Link DCS-1100 and DCS-1130L 1.08.8707. This affects the function doIt of the file /var/www/infMain.sh of the component Web Interface. The manipulation of the argument QUERY_STRING results in os command injection. The attack can be launched remotely. The exploit is now public and may be used.",
-    "link": "https://cvefeed.io/vuln/detail/CVE-2026-156591",
-    "publishedDate": "2026-12-22T02:19:13.507",
-    "lastModifiedDate": "2026-12-22T02:19:13.753",
+    "id": "CVE-2026-146274",
+    "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: fix out-of-bounds read in expired-session LOCK check\n\nsmb2_session_expired_cmd_allowed() runs from smb2_check_user_session()\nbefore ksmbd_smb2_check_message() has validated the request. For a LOCK\non an expired Kerberos session it scans the lock elements, using the\nunvalidated NextCommand field as the command length. A malformed request\nmakes it read past the request buffer.\n\n  BUG: KASAN: slab-out-of-bounds in smb2_session_expired_cmd_allowed+0x260/0x2a0 [ksmbd]\n  Call Trace:\n   smb2_session_expired_cmd_allowed+0x260/0x2a0 [ksmbd]\n   smb2_check_user_session+0x4ff/0x680 [ksmbd]\n   handle_ksmbd_work+0x465/0x1cb0 [ksmbd]\n\nDecide whether a command may run on an expired session from the command\nalone. Move the unlock-only rule for LOCK into smb2_lock(), which runs\nafter the request has been validated. An expired session can still\nrelease byte-range locks but cannot take new ones, as before.\n\nA LOCK on an expired session now goes through the normal request checks\nbefore smb2_lock() sees it, as CLOSE and LOGOFF already do. A malformed\none is rejected by those checks instead of returning\nSTATUS_NETWORK_SESSION_EXPIRED.",
+    "link": "https://cvefeed.io/vuln/detail/CVE-2026-146274",
+    "publishedDate": "2026-12-22T14:19:33.397",
+    "lastModifiedDate": "2026-12-22T14:19:33.397",
     "vendors": [],
     "products": [],
-    "cvssScores": [
-      {
-        "score": 9.9,
-        "version": "CVSS 3.1",
-        "severity": "CRITICAL",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "exploitabilityScore": 3.1,
-        "impactScore": 6,
-        "source": "cna@vuldb.com"
-      },
-      {
-        "score": 8.6,
-        "version": "CVSS 4.0",
-        "severity": "HIGH",
-        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "exploitabilityScore": null,
-        "impactScore": null,
-        "source": "cna@vuldb.com"
-      }
-    ]
+    "cvssScores": []
   }
 ]
