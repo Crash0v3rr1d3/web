@@ -1,7 +1,7 @@
 {
   "added_date": "2026-10-13",
   "altname": null,
-  "description": null,
+  "description": "Hyflock is a ransomware-as-a-service (RaaS) operation first advertised on 29 March 2026 on T1erOne, a Russian-language cybercrime forum. Affiliates keep 80% of each ransom by default, and only the core operator can release a decryptor. The group claims past work with LockBit and Qilin; this is not verified.",
   "locations": [
     {
       "available": true,
@@ -13,7 +13,337 @@
     }
   ],
   "name": "HYFLOCK",
-  "tools": [],
-  "ttps": [],
+  "tools": [
+    {
+      "Exfiltration": [
+        "RClone"
+      ],
+      "Networking": [
+        "Chisel"
+      ],
+      "Offsec": [
+        "CyberStrikeAI",
+        "GodPotato",
+        "Impacket",
+        "NetExec",
+        "PrintSpoofer"
+      ]
+    }
+  ],
+  "ttps": [
+    {
+      "tactic_id": "TA0001",
+      "tactic_name": "Initial Access",
+      "techniques": [
+        {
+          "technique_details": "Valid VPN accounts, including a test account with a trivial password",
+          "technique_id": "T1078",
+          "technique_name": "Valid Accounts"
+        },
+        {
+          "technique_details": "FortiGate SSL-VPN sign-in through Tor",
+          "technique_id": "T1133",
+          "technique_name": "External Remote Services"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0002",
+      "tactic_name": "Execution",
+      "techniques": [
+        {
+          "technique_details": "Encryptor started through wmiexec",
+          "technique_id": "T1047",
+          "technique_name": "Windows Management Instrumentation"
+        },
+        {
+          "technique_details": "Reconnaissance, backdoor and upload scripts",
+          "technique_id": "T1059.001",
+          "technique_name": "Command and Scripting Interpreter: PowerShell"
+        },
+        {
+          "technique_details": "Batch files and the p6.exe launcher chain",
+          "technique_id": "T1059.003",
+          "technique_name": "Command and Scripting Interpreter: Windows Command Shell"
+        },
+        {
+          "technique_details": "Deployment, Chisel and exfiltration scripts",
+          "technique_id": "T1059.004",
+          "technique_name": "Command and Scripting Interpreter: Unix Shell"
+        },
+        {
+          "technique_details": "CyberStrikeAI workspace, data processing and print-protocol tools",
+          "technique_id": "T1059.006",
+          "technique_name": "Command and Scripting Interpreter: Python"
+        },
+        {
+          "technique_details": "NtLoadDriver and direct Windows RPC calls",
+          "technique_id": "T1106",
+          "technique_name": "Native API"
+        },
+        {
+          "technique_details": "Fake PrintFix installers and HTA",
+          "technique_id": "T1204.002",
+          "technique_name": "User Execution: Malicious File"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0003",
+      "tactic_name": "Persistence",
+      "techniques": [
+        {
+          "technique_details": "Tasks WindowsDefenderHealth, WindowsDefenderBoot and dd1",
+          "technique_id": "T1053.005",
+          "technique_name": "Scheduled Task/Job: Scheduled Task"
+        },
+        {
+          "technique_details": "K7 driver service (K7RKScan)",
+          "technique_id": "T1543.003",
+          "technique_name": "Create or Modify System Process: Windows Service"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0004",
+      "tactic_name": "Privilege Escalation",
+      "techniques": [
+        {
+          "technique_details": "ZeroLogon, GodPotato, PrintSpoofer and driver abuse",
+          "technique_id": "T1068",
+          "technique_name": "Exploitation for Privilege Escalation"
+        },
+        {
+          "technique_details": "Named-pipe impersonation tool pp.exe",
+          "technique_id": "T1134",
+          "technique_name": "Access Token Manipulation"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0005",
+      "tactic_name": "Stealth",
+      "techniques": [
+        {
+          "technique_details": "Encrypted encryptor configuration and installer variants",
+          "technique_id": "T1027",
+          "technique_name": "Obfuscated Files or Information"
+        },
+        {
+          "technique_details": "Fake \"PrintFix\" printer-fix installer",
+          "technique_id": "T1036",
+          "technique_name": "Masquerading"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0006",
+      "tactic_name": "Credential Access",
+      "techniques": [
+        {
+          "technique_details": "Custom dumper dumplsass.exe",
+          "technique_id": "T1003.001",
+          "technique_name": "OS Credential Dumping: LSASS Memory"
+        },
+        {
+          "technique_details": "Registry hive collection",
+          "technique_id": "T1003.002",
+          "technique_name": "OS Credential Dumping: Security Account Manager"
+        },
+        {
+          "technique_details": "Domain password hashes copied by directory replication",
+          "technique_id": "T1003.006",
+          "technique_name": "OS Credential Dumping: DCSync"
+        },
+        {
+          "technique_details": "PrinterBug coercion of printer notifications",
+          "technique_id": "T1187",
+          "technique_name": "Forced Authentication"
+        },
+        {
+          "technique_details": "Passwords written into the operator's own scripts",
+          "technique_id": "T1552",
+          "technique_name": "Unsecured Credentials"
+        },
+        {
+          "technique_details": "Veeam and DPAPI credentials",
+          "technique_id": "T1555",
+          "technique_name": "Credentials from Password Stores"
+        },
+        {
+          "technique_details": "Relay of authentication coerced with PrinterBug",
+          "technique_id": "T1557.001",
+          "technique_name": "Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0007",
+      "tactic_name": "Discovery",
+      "techniques": [
+        {
+          "technique_details": "Host lists",
+          "technique_id": "T1018",
+          "technique_name": "Remote System Discovery"
+        },
+        {
+          "technique_details": "Port probes",
+          "technique_id": "T1046",
+          "technique_name": "Network Service Discovery"
+        },
+        {
+          "technique_details": "Admin-group and delegation enumeration",
+          "technique_id": "T1069",
+          "technique_name": "Permission Groups Discovery"
+        },
+        {
+          "technique_details": "Host, service and application reconnaissance by a.hta",
+          "technique_id": "T1082",
+          "technique_name": "System Information Discovery"
+        },
+        {
+          "technique_details": "Document searches",
+          "technique_id": "T1083",
+          "technique_name": "File and Directory Discovery"
+        },
+        {
+          "technique_details": "Active Directory enumeration",
+          "technique_id": "T1087",
+          "technique_name": "Account Discovery"
+        },
+        {
+          "technique_details": "Share enumeration",
+          "technique_id": "T1135",
+          "technique_name": "Network Share Discovery"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0008",
+      "tactic_name": "Lateral Movement",
+      "techniques": [
+        {
+          "technique_details": "Encryptor uploaded over SMB",
+          "technique_id": "T1021.002",
+          "technique_name": "Remote Services: SMB/Windows Admin Shares"
+        },
+        {
+          "technique_details": "Encryptor deployed over WinRM",
+          "technique_id": "T1021.006",
+          "technique_name": "Remote Services: Windows Remote Management"
+        },
+        {
+          "technique_details": "Hash-based deployment and print scripts",
+          "technique_id": "T1550.002",
+          "technique_name": "Use Alternate Authentication Material: Pass the Hash"
+        },
+        {
+          "technique_details": "Kerberos tickets in the exfiltration script",
+          "technique_id": "T1550.003",
+          "technique_name": "Use Alternate Authentication Material: Pass the Ticket"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0009",
+      "tactic_name": "Collection",
+      "techniques": [
+        {
+          "technique_details": "Staged reports",
+          "technique_id": "T1074.002",
+          "technique_name": "Data Staged: Remote Data Staging"
+        },
+        {
+          "technique_details": "PST and MSG processing",
+          "technique_id": "T1114",
+          "technique_name": "Email Collection"
+        },
+        {
+          "technique_details": "Cloud mail export",
+          "technique_id": "T1114.002",
+          "technique_name": "Email Collection: Remote Email Collection"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0010",
+      "tactic_name": "Exfiltration",
+      "techniques": [
+        {
+          "technique_details": "Rclone upload of about 190 GB",
+          "technique_id": "T1567.002",
+          "technique_name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0011",
+      "tactic_name": "Command and Control",
+      "techniques": [
+        {
+          "technique_details": "HTTP downloads and uploads under /up/",
+          "technique_id": "T1071.001",
+          "technique_name": "Application Layer Protocol: Web Protocols"
+        },
+        {
+          "technique_details": "SOCKS and proxychains",
+          "technique_id": "T1090",
+          "technique_name": "Proxy"
+        },
+        {
+          "technique_details": "Public staging on port 8899 and internal download paths",
+          "technique_id": "T1105",
+          "technique_name": "Ingress Tool Transfer"
+        },
+        {
+          "technique_details": "Chisel tunnel",
+          "technique_id": "T1572",
+          "technique_name": "Protocol Tunneling"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0040",
+      "tactic_name": "Impact",
+      "techniques": [
+        {
+          "technique_details": "Deletion of about 420 TB of storage volumes the day before encryption",
+          "technique_id": "T1485",
+          "technique_name": "Data Destruction"
+        },
+        {
+          "technique_details": "Rust encryptor for Windows, Linux/NAS and ESXi, with partial file encryption",
+          "technique_id": "T1486",
+          "technique_name": "Data Encrypted for Impact"
+        },
+        {
+          "technique_details": "Process and service kill lists before encryption",
+          "technique_id": "T1489",
+          "technique_name": "Service Stop"
+        },
+        {
+          "technique_details": "Shadow-copy deletion and a playbook for removing recovery sources",
+          "technique_id": "T1490",
+          "technique_name": "Inhibit System Recovery"
+        },
+        {
+          "technique_details": "Wallpaper change and ransom notes sent to printers",
+          "technique_id": "T1491.001",
+          "technique_name": "Defacement: Internal Defacement"
+        }
+      ]
+    },
+    {
+      "tactic_id": "TA0112",
+      "tactic_name": "Defense Impairment",
+      "techniques": [
+        {
+          "technique_details": "Vulnerable K7 driver (K7RKScan.sys) used to kill Microsoft Defender",
+          "technique_id": "T1685",
+          "technique_name": "Disable or Modify Tools"
+        }
+      ]
+    }
+  ],
   "url": "https://www.ransomware.live/group/hyflock"
 }
